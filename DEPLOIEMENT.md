@@ -1,4 +1,18 @@
-# Déploiement en production
+# Déploiement en production sur Render
+
+## Variables Render
+
+Le fichier [`render.env.example`](render.env.example) est un modèle au format `.env`, importable depuis la page **Environment** du service Render. Remplacer d’abord les valeurs entre chevrons. Render accepte l’import groupé des variables depuis un fichier `.env`.
+
+- `APP_KEY` : coller la valeur générée par `php artisan key:generate --show` ; ne jamais reprendre la clé locale.
+- `APP_URL` : remplacer par l’URL HTTPS créée par Render, par exemple `https://nom-du-service.onrender.com`.
+- `DATABASE_URL` : coller l’**Internal Database URL** de la base PostgreSQL Render. Le projet la lit avec `DB_CONNECTION=pgsql`.
+- SMTP : renseigner un véritable fournisseur et ses identifiants. Le `.env` local utilise `MAIL_MAILER=log`, donc il ne peut pas envoyer les demandes en production.
+- `AGENCE_EMAIL` et `AGENCE_WHATSAPP` : renseigner les coordonnées réelles d’Idy ; elles ne sont pas configurées dans le `.env` local.
+
+Le dépôt contient un `Dockerfile` Laravel avec PHP-FPM, Nginx et la compilation Vite. À la création du Web Service Render, choisir **Docker**, laisser **Root Directory** vide si `teranga-excursions` est le dépôt connecté, conserver `Dockerfile` comme Dockerfile Path et laisser Docker Command vide. Les commandes Build et Start du formulaire Node ne s’appliquent pas. Le conteneur écoute sur `10000` ; configurer aussi le health check Render sur `/up`.
+
+Render recommande Docker pour les applications PHP, qui ne font pas partie de ses runtimes natifs. Son image `serversideup/php` réunit PHP-FPM et Nginx, et permet de configurer le port Nginx par variable d’environnement.
 
 ## Prérequis serveur
 
@@ -20,6 +34,8 @@
    npm run build
    ```
 
+   Avec le Dockerfile Render, Composer et Vite sont déjà installés/compilés pendant la création de l’image ; ces commandes ne sont pas à saisir comme Build Command.
+
 5. Après avoir vérifié la sauvegarde et la connexion à la bonne base, appliquer uniquement les migrations :
 
    ```sh
@@ -34,7 +50,7 @@
    php artisan queue:work database --sleep=3 --tries=3 --timeout=90
    ```
 
-   Le configurer comme processus supervisé chez l’hébergeur ; le lancer manuellement dans une session SSH ne suffit pas. Après chaque déploiement de code, redémarrer les workers avec `php artisan queue:restart`.
+   Sur Render, créer un **Background Worker** Docker utilisant le même dépôt, le même Dockerfile et le même environnement que le Web Service, puis définir son Docker Command à cette commande. Le lancer manuellement dans une session SSH ne suffit pas. Après chaque déploiement de code, redémarrer les workers avec `php artisan queue:restart`.
 
 7. Mettre les caches Laravel à jour après avoir configuré `.env` :
 

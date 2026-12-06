@@ -36,7 +36,9 @@ enum TriExcursion: string
     {
         return match ($this) {
             self::Pertinence => $query->ordonnees()->orderByDesc('avis_count')->orderBy('nom'),
-            self::Nom => $query->orderBy('nom'),
+            // Le slug normalisé conserve un tri A–Z cohérent pour les accents
+            // sur PostgreSQL comme sur SQLite.
+            self::Nom => $query->orderBy('slug'),
             self::Note => $query->orderByDesc('note')->orderByDesc('avis_count')->orderBy('nom'),
             self::Duree => $query
                 ->orderByRaw("case duree when 'demi_journee' then 1 when 'journee' then 2 else 3 end")
