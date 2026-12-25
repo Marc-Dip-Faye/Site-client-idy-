@@ -3,26 +3,38 @@
 namespace App\Listeners;
 
 use App\Events\ReservationCreee;
+use App\Models\Parametre;
 use App\Notifications\NouvelleReservation;
+use App\Services\MailConfigService;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\AnonymousNotifiable;
-use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
-class NotifierAgenceDeLaReservation implements ShouldHandleEventsAfterCommit, ShouldQueue
+class NotifierAgenceDeLaReservation implements ShouldHandleEventsAfterCommit
 {
-    use InteractsWithQueue;
+    public function __construct(private readonly MailConfigService $mailConfig) {}
 
     public function handle(ReservationCreee $event): void
     {
-        $email = config('teranga.agence.email');
+        $email = Parametre::agence()['email'];
 
         if (! $email) {
             return;
         }
 
-        (new AnonymousNotifiable)
-            ->route('mail', $email)
-            ->notify(new NouvelleReservation($event->reservation));
+        $this->mailConfig->appliquerSiConfigure();
+
+        try {
+            (new AnonymousNotifiable)
+                ->route('mail', $email)
+                ->notify(new NouvelleReservation($event->reservation));
+        } catch (Throwable $exception) {
+            Log::warning('Échec envoi notification nouvelle réservation à Idy.', [
+                'reservation_id' => $event->reservation->id,
+                'email' => $email,
+                'error' => $exception->getMessage(),
+            ]);
+        }
     }
 }

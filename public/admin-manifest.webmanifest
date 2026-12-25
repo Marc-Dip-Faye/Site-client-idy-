@@ -1,0 +1,55 @@
+{
+  "id": "/admin",
+  "name": "Espace Idy — Administration",
+  "short_name": "Admin Idy",
+  "description": "Espace guide privé d’Idy : gérez vos demandes WhatsApp, excursions, lieux, galerie photos et avis depuis votre téléphone.",
+  "start_url": "/admin?source=pwa",
+  "scope": "/admin",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0D252C",
+  "theme_color": "#0D252C",
+  "lang": "fr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Demandes reçues",
+      "short_name": "Demandes",
+      "url": "/admin/reservations",
+      "icons": [{ "src": "/icons/admin-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Excursions",
+      "short_name": "Sorties",
+      "url": "/admin/excursions",
+      "icons": [{ "src": "/icons/admin-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Galerie photos",
+      "short_name": "Galerie",
+      "url": "/admin/galerie",
+      "icons": [{ "src": "/icons/admin-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

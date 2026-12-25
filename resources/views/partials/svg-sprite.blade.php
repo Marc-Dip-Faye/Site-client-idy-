@@ -100,6 +100,9 @@
   <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 8H16V4.8h-2.4c-2.2 0-3.6 1.5-3.6 3.8V11H7.5v3H10v6.5h3.2V14h2.4l.4-3h-2.8V9c0-.7.4-1 1.3-1z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.4c-.5 2.6 3.2 6.4 5.9 6.4l.9-1.7-2.1-1-.9.8c-1-.5-2-1.5-2.4-2.5l.8-.9-1-2.1z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.5-4.1M8.2 13.2l7.5 4.1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 17 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
 
   <symbol id="f-sn" viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice"><rect width="20" height="14" fill="#FDEF42"/><rect width="6.7" height="14" fill="#00853F"/><rect x="13.3" width="6.7" height="14" fill="#E31B23"/><path d="M10 4.2l.9 2.2h2.3l-1.8 1.4.7 2.2-2.1-1.4-2.1 1.4.7-2.2-1.8-1.4h2.3z" fill="#00853F"/></symbol>
   <symbol id="f-fr" viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#002395"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></symbol>

@@ -1,6 +1,6 @@
 <div id="resultats" aria-busy="false">
-  <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-1">
-    <p id="resultCount" class="text-xs text-faint font-medium">
+  <div class="flex flex-wrap items-center gap-x-2 gap-y-2 mt-3">
+    <p id="resultCount" class="text-[12.5px] text-faint font-medium">
       {{ $excursions->total() }} excursion{{ $excursions->total() > 1 ? 's' : '' }}
       @if ($filtres->q !== null)
         pour « {{ $filtres->q }} »
@@ -23,26 +23,32 @@
         @if ($filtres->favoris !== null)
           <button class="chip chip-x chip-fav" type="button" data-effacer="favoris"><svg class="ic"><use href="#i-heart"/></svg>Favoris<svg class="ic"><use href="#i-x"/></svg></button>
         @endif
-        <button class="text-[12px] font-bold text-sea-deep hover:text-marine px-1" type="button" data-reinitialiser>Tout effacer</button>
+        <button class="text-[12px] font-semibold text-clay hover:text-ink px-1.5" type="button" data-reinitialiser>Tout effacer</button>
       </div>
     @endif
   </div>
 
-  <div class="grid grid-cols-2 gap-3 mt-4 pb-2 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:mt-6 md:pb-0" id="xGrid">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mt-4 md:mt-5" id="xGrid">
     @forelse ($excursions as $excursion)
       @include('partials.excursions.card', ['excursion' => $excursion, 'index' => $loop->index])
     @empty
       <div class="empty">
         <svg class="ic"><use href="#i-compass"/></svg>
-        <h3>Aucune excursion trouvée</h3>
-        <p>
-          @if ($filtres->favoris !== null)
-            Votre carnet de favoris est vide pour l’instant. Touchez le ♥ d’une excursion.
-          @else
-            Aucune excursion ne correspond à ces critères. Essayez un autre mot-clé ou élargissez vos filtres.
-          @endif
-        </p>
-        <button class="btn btn-ghost" type="button" data-reinitialiser><svg class="ic"><use href="#i-undo"/></svg>Réinitialiser</button>
+        @if (! $filtres->aDesFiltres())
+          <h3>De nouvelles excursions arrivent bientôt</h3>
+          <p>Idy prépare ses prochaines sorties. Écrivez-lui directement pour organiser une excursion sur mesure au Sénégal.</p>
+          <a class="btn btn-clay btn-s" href="{{ route('contact') }}"><svg class="ic"><use href="#i-wa"/></svg>Contacter Idy</a>
+        @else
+          <h3>Aucune excursion trouvée</h3>
+          <p>
+            @if ($filtres->favoris !== null)
+              Votre carnet de favoris est vide pour l’instant. Touchez le cœur d’une sortie pour la garder sous la main.
+            @else
+              Aucune sortie ne correspond à ces critères. Essayez un autre mot-clé ou réinitialisez vos filtres.
+            @endif
+          </p>
+          <button class="btn btn-p btn-s" type="button" data-reinitialiser><svg class="ic"><use href="#i-undo"/></svg>Voir toutes les excursions</button>
+        @endif
       </div>
     @endforelse
   </div>

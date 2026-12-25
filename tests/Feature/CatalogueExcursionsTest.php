@@ -125,4 +125,26 @@ class CatalogueExcursionsTest extends TestCase
                 && collect($options['categories'])->firstWhere('valeur', 'culture')['total'] === 1;
         });
     }
+
+    public function test_les_fichiers_pwa_et_le_manifeste_sont_valides_et_presents(): void
+    {
+        $this->creerCatalogue();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('rel="manifest"', false)
+            ->assertSee('/apple-touch-icon.png', false)
+            ->assertSee('id="pwaInstallBanner"', false)
+            ->assertSee('data-pwa-install', false);
+
+        $manifest = json_decode((string) file_get_contents(public_path('manifest.webmanifest')), true);
+        $this->assertIsArray($manifest);
+        $this->assertSame('standalone', $manifest['display']);
+        $this->assertFileExists(public_path('sw.js'));
+        $this->assertFileExists(public_path('offline.html'));
+        $this->assertFileExists(public_path('apple-touch-icon.png'));
+        $this->assertFileExists(public_path('icons/icon-192.png'));
+        $this->assertFileExists(public_path('icons/icon-512.png'));
+        $this->assertFileExists(public_path('icons/icon-maskable-512.png'));
+    }
 }

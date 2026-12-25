@@ -1,40 +1,80 @@
 @extends('layouts.app')
 
 @section('page', 'excursions')
-@section('title', 'Mes excursions au Sénégal — Idy, guide local')
+@section('title', 'Excursions au Sénégal — Idy, guide local')
 @section('description', 'Parcourez nos excursions au Sénégal : Gorée, Lac Rose, Saloum, Lompoul et Saint-Louis. Choisissez votre prochaine expérience.')
 
 @section('content')
-<main class="pt-28 md:pt-32 pb-16 md:pb-24">
-  <div class="max-w-site mx-auto px-5 md:px-12">
-    <header class="max-w-3xl mb-9 md:mb-12">
-      <p class="eyebrow">Nos excursions · Sénégal</p>
-      <h1 class="display text-[clamp(36px,5vw,58px)]">On part où ?</h1>
-      <p class="sec-sub text-base">Gorée, le Lac Rose, le Saloum… Choisissez votre prochaine sortie et partez les découvrir avec Idy.</p>
-      <div class="hero-stats mt-7">
-        <div><b>{{ $options['total'] }}</b><small>Itinéraires</small></div>
+<main id="main" class="pt-[70px] md:pt-[108px] pb-16 md:pb-24">
+  <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
+    <header class="mb-4 md:mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Catalogue · {{ $options['total'] }} sorties · {{ count($options['regions']) }} régions</p>
+        <h1 class="display text-[clamp(30px,5.5vw,56px)]">On part où ?</h1>
+        <p class="sec-sub hidden sm:block">Gorée, le Lac Rose, le Saloum, Lompoul… choisissez votre prochaine sortie avec Idy.</p>
+      </div>
+      <div class="hero-stats hidden md:flex">
+        <div><b>{{ $options['total'] }}</b><small>Sorties</small></div>
         <div><b>{{ count($options['regions']) }}</b><small>Régions</small></div>
       </div>
     </header>
 
     <section id="explorer" aria-label="Catalogue des excursions">
-      <div class="sec-head">
-        <div><h2 class="sec-title">Des idées de sorties</h2><p class="sec-sub">Filtrez par destination, durée ou envie du moment.</p></div>
-        <a class="linkmore" href="{{ route('excursions.index') }}">Effacer les filtres <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <form method="GET" action="{{ route('excursions.index') }}" role="search" class="mb-5">
-        <div class="grid gap-2.5 md:grid-cols-[minmax(0,1fr)_auto_auto] items-center">
-          <label class="searchbox" aria-label="Rechercher une excursion"><svg class="ic"><use href="#i-search"/></svg><input type="search" name="q" value="{{ $filtres->q }}" placeholder="Rechercher une excursion ou une région…"></label>
-          <div class="sortbox md:w-[200px]"><select name="duree" aria-label="Filtrer par durée"><option value="">Toutes les durées</option>@foreach ($options['durees'] as $duree)<option value="{{ $duree['valeur'] }}" @selected($filtres->duree?->value === $duree['valeur'])>{{ $duree['libelle'] }}</option>@endforeach</select></div>
-          <div class="sortbox md:w-[210px]"><select name="tri" aria-label="Trier les excursions">@foreach ($options['tris'] as $valeurTri => $libelleTri)<option value="{{ $valeurTri }}" @selected($filtres->tri->value === $valeurTri)>{{ $libelleTri }}</option>@endforeach</select></div>
+      <!-- Filtre rapide par région en rail horizontal -->
+      @if (count($options['regions']) > 0)
+        <div class="chiprow flex flex-nowrap overflow-x-auto items-center gap-2 -mx-4 px-4 pb-2 mb-3 md:flex-wrap md:overflow-visible md:mx-0 md:px-0" id="regionRow" aria-label="Filtrer par région">
+          <a class="chip {{ $filtres->region === null ? 'active' : '' }}" href="{{ route('excursions.index') }}" data-region-pill="">Toutes les régions</a>
+          @foreach ($options['regions'] as $region)
+            <a class="chip {{ $filtres->region === $region['valeur'] ? 'active' : '' }}" href="{{ route('excursions.index', ['region' => $region['valeur']]) }}" data-region-pill="{{ $region['valeur'] }}">{{ $region['valeur'] }} <span class="text-[11px] opacity-65 num">{{ $region['total'] }}</span></a>
+          @endforeach
         </div>
-        <input type="hidden" name="categorie" value="{{ $filtres->categorie?->value }}">
-        <input type="hidden" name="region" value="{{ $filtres->region }}">
-        <div class="chiprow flex flex-nowrap overflow-x-auto gap-2 mt-3 pb-1 md:flex-wrap md:overflow-visible">
-          <a class="chip {{ $filtres->categorie === null ? 'active' : '' }}" href="{{ route('excursions.index') }}">Toutes</a>
-          @foreach ($options['categories'] as $categorie)<a class="chip {{ $filtres->categorie?->value === $categorie['valeur'] ? 'active' : '' }}" href="{{ route('excursions.index', array_filter(['categorie' => $categorie['valeur'], 'region' => $filtres->region])) }}">{{ $categorie['nom_court'] }}</a>@endforeach
+      @endif
+
+      <form id="filtresForm" method="GET" action="{{ route('excursions.index') }}" role="search" class="mb-2">
+        <div class="grid gap-2.5 md:grid-cols-[minmax(0,1fr)_200px_210px] items-center">
+          <label class="searchbox" aria-label="Rechercher une excursion">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="searchInput" name="q" value="{{ $filtres->q }}" placeholder="Rechercher une excursion ou une région…" autocomplete="off">
+            <button type="button" id="searchClear" class="search-clear {{ filled($filtres->q) ? '' : 'hidden' }}" aria-label="Effacer la recherche"><svg class="ic"><use href="#i-x"/></svg></button>
+          </label>
+          <div class="grid grid-cols-2 md:contents gap-2.5">
+            <div class="sortbox">
+              <select id="dureeSelect" name="duree" aria-label="Filtrer par durée">
+                <option value="">Toutes durées</option>
+                @foreach ($options['durees'] as $duree)
+                  <option value="{{ $duree['valeur'] }}" @selected($filtres->duree?->value === $duree['valeur'])>{{ $duree['libelle'] }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="sortbox">
+              <select id="sortSelect" name="tri" aria-label="Trier les excursions">
+                @foreach ($options['tris'] as $valeurTri => $libelleTri)
+                  <option value="{{ $valeurTri }}" @selected($filtres->tri->value === $valeurTri)>{{ $libelleTri }}</option>
+                @endforeach
+              </select>
+            </div>
+          </div>
         </div>
+
+        <noscript>
+          <div class="mt-3"><button class="btn btn-p btn-s" type="submit">Filtrer les sorties</button></div>
+        </noscript>
+
+        <div class="chiprow flex flex-nowrap overflow-x-auto items-center gap-2 mt-3 -mx-4 px-4 pb-1 md:flex-wrap md:overflow-visible md:mx-0 md:px-0" id="chipRow">
+          <a class="chip {{ $filtres->aDesFiltres() ? '' : 'active' }}" href="{{ route('excursions.index') }}" data-categorie="">Toutes</a>
+          @foreach ($options['categories'] as $categorie)
+            <a class="chip {{ $filtres->categorie?->value === $categorie['valeur'] ? 'active' : '' }}" href="{{ route('excursions.index', array_filter(['categorie' => $categorie['valeur'], 'region' => $filtres->region])) }}" data-categorie="{{ $categorie['valeur'] }}">{{ $categorie['nom_court'] }}</a>
+          @endforeach
+          <span class="w-px h-5 bg-line2 shrink-0 mx-1 hidden md:block" aria-hidden="true"></span>
+          <button class="chip chip-fav {{ $filtres->favoris !== null ? 'active' : '' }}" data-favoris="1" type="button"><svg class="ic"><use href="#i-heart"/></svg>Favoris <span id="favCount">0</span></button>
+        </div>
+
+        <input type="hidden" id="filtreCategorie" name="categorie" value="{{ $filtres->categorie?->value }}">
+        <input type="hidden" id="filtreRegion" name="region" value="{{ $filtres->region }}">
+        <input type="hidden" id="filtreFavoris" value="{{ $filtres->favoris !== null ? '1' : '0' }}">
       </form>
+
+      <p id="annonceResultats" class="sr-only" role="status" aria-live="polite"></p>
       @include('partials.excursions.results')
     </section>
   </div>

@@ -97,7 +97,7 @@ class ExcursionSeeder extends Seeder
                 'photo_url' => sprintf($pexels, '3880383', '3880383'),
                 'photo_alt' => 'Dune de sable du désert de Lompoul',
                 'galerie' => [
-                    ['url' => sprintf($pexels, '2245436', '2245436'), 'legende' => 'Crête de dune au couchant'],
+                    ['url' => sprintf($pexels, '1001435', '1001435'), 'legende' => 'Crête de dune au couchant'],
                     ['url' => sprintf($pexels, '16044765', '16044765'), 'legende' => 'Sable et lumière du matin'],
                 ],
             ],

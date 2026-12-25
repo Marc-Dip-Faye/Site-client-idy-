@@ -39,7 +39,7 @@ final readonly class FiltresExcursionData
                 }
             }
 
-            $favoris = array_values(array_unique($favoris));
+            $favoris = array_slice(array_values(array_unique($favoris)), 0, 60);
         }
 
         return new self(

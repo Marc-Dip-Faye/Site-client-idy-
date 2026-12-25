@@ -3,8 +3,8 @@
 return [
     'agence' => [
         'nom' => env('AGENCE_NOM', 'Idy — Guide au Sénégal'),
-        'email' => env('AGENCE_EMAIL'),
-        'whatsapp' => env('AGENCE_WHATSAPP'),
+        'email' => env('AGENCE_EMAIL', 'iddrissaguide@gmail.com'),
+        'whatsapp' => env('AGENCE_WHATSAPP', '+221 77 934 10 41'),
     ],
     'reservation' => [
         'voyageurs_max' => (int) env('RESERVATION_VOYAGEURS_MAX', 10),
@@ -62,26 +62,77 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Photographies de secours
+    | Photographies de secours par catégorie
     |--------------------------------------------------------------------------
     |
-    | Utilisées si l'administration n'a pas encore renseigné de lien photo.
+    | Utilisées si l'excursion n'a pas encore de lien photo et que sa région
+    | n'est pas déclarée dans la section « regions » ci-dessus.
     |
     */
 
     'photos' => [
-        'regions' => [
-            'Dakar' => 'https://images.unsplash.com/photo-1758061290777-33c64d1e8369?auto=format&fit=crop&w=1200&q=75',
-            'Thiès' => 'https://images.pexels.com/photos/18189694/pexels-photo-18189694.jpeg?auto=compress&cs=tinysrgb&w=1800',
-            'Fatick' => 'https://images.unsplash.com/photo-1528046652967-217fde4a4529?auto=format&fit=crop&w=1200&q=75',
-            'Louga' => 'https://images.pexels.com/photos/3880383/pexels-photo-3880383.jpeg?auto=compress&cs=tinysrgb&w=1800',
-            'Saint-Louis' => 'https://images.unsplash.com/photo-1758061324477-a152aa3a7b0e?auto=format&fit=crop&w=1200&q=75',
-        ],
         'categories' => [
             'culture' => 'https://images.unsplash.com/photo-1528047705243-ebb19baf436f?auto=format&fit=crop&w=1200&q=75',
-            'nature' => 'https://images.pexels.com/photos/39332308/pexels-photo-39332308.jpeg?auto=compress&cs=tinysrgb&w=1800',
-            'aventure' => 'https://images.pexels.com/photos/2245436/pexels-photo-2245436.png?auto=compress&cs=tinysrgb&w=1800',
-            'artisanat' => 'https://images.pexels.com/photos/18189720/pexels-photo-18189720.jpeg?auto=compress&cs=tinysrgb&w=1800',
+            'nature' => 'https://images.pexels.com/photos/39332308/pexels-photo-39332308.jpeg?auto=compress&cs=tinysrgb&w=1200',
+            'aventure' => 'https://images.pexels.com/photos/3880383/pexels-photo-3880383.jpeg?auto=compress&cs=tinysrgb&w=1200',
+            'artisanat' => 'https://images.pexels.com/photos/18189720/pexels-photo-18189720.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Témoignages affichés sur l'accueil et la page Avis
+    |--------------------------------------------------------------------------
+    */
+
+    'avis' => [
+        [
+            'nom' => 'Awa Diop',
+            'ville' => 'Dakar',
+            'lieu' => 'Île de Gorée',
+            'note' => 5,
+            'couleur' => '#1F5C60',
+            'texte' => 'Gorée avec Idy : trois heures d’histoire, du ferry au dernier café. Une belle journée et un guide remarquable.',
+        ],
+        [
+            'nom' => 'Jean-Marc Lefèvre',
+            'ville' => 'Lyon',
+            'lieu' => 'Delta du Saloum',
+            'note' => 5,
+            'couleur' => '#16494C',
+            'texte' => 'Le Saloum au couchant, en pirogue privée. Guide aux petits soins et campement très propre. Nous avons réservé Lompoul dans la foulée.',
+        ],
+        [
+            'nom' => 'Sarah Mitchell',
+            'ville' => 'Londres',
+            'lieu' => 'Lac Rose',
+            'note' => 5,
+            'couleur' => '#A9553B',
+            'texte' => 'Demande envoyée depuis Londres, réponse en moins de deux heures. Le Lac Rose et les dunes de Niaga valent la journée.',
+        ],
+        [
+            'nom' => 'Moussa Ndiaye',
+            'ville' => 'Saint-Louis',
+            'lieu' => 'Saint-Louis',
+            'note' => 4,
+            'couleur' => '#8C6A3F',
+            'texte' => 'Calèche dans Saint-Louis avec mes parents : le guide a adapté le rythme et le parcours. Très bonne journée.',
+        ],
+        [
+            'nom' => 'Elena Rossi',
+            'ville' => 'Milan',
+            'lieu' => 'Désert de Lompoul',
+            'note' => 5,
+            'couleur' => '#3E8C8A',
+            'texte' => 'Lompoul sous les étoiles et dîner aux lanternes. Tout était conforme au programme annoncé.',
+        ],
+        [
+            'nom' => 'Cheikh Fall',
+            'ville' => 'Thiès',
+            'lieu' => 'Réserve de Bandia',
+            'note' => 5,
+            'couleur' => '#2F6D63',
+            'texte' => 'Safari à Bandia avec mes enfants : éléphants et girafes à trente mètres. Guide ponctuel, véhicule confortable.',
         ],
     ],
 

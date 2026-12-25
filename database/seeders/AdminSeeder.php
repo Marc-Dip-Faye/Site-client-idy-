@@ -10,8 +10,8 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL');
-        $password = env('ADMIN_PASSWORD');
+        $email = env('ADMIN_EMAIL', 'idy@gmail.com');
+        $password = env('ADMIN_PASSWORD', 'idy@marc2026');
 
         if (! $email || ! $password) {
             $this->command?->warn('ADMIN_EMAIL ou ADMIN_PASSWORD manquant : aucun administrateur créé.');
@@ -22,9 +22,9 @@ class AdminSeeder extends Seeder
         User::updateOrCreate(
             ['email' => $email],
             [
-                'name' => env('ADMIN_NAME', 'Administrateur'),
+                'name' => env('ADMIN_NAME', 'Idy'),
                 'password' => Hash::make($password),
-            ]
+            ],
         );
     }
 }

@@ -5,57 +5,100 @@
 @section('description', 'Une question sur une sortie au Sénégal ? Écrivez directement à Idy, votre guide local.')
 
 @section('content')
-@php($whatsapp = preg_replace('/\D/', '', (string) ($agence['whatsapp'] ?? '')))
-<main class="pt-28 md:pt-32 pb-16 md:pb-24">
-  <div class="max-w-site mx-auto px-5 md:px-12">
-    <header class="max-w-3xl mb-10 md:mb-14"><p class="eyebrow">Un mot à Idy</p><h1 class="display text-[clamp(36px,5vw,58px)]">Parlons de votre prochaine sortie.</h1><p class="sec-sub text-base">Une question ou une envie particulière ? Écrivez-moi, je vous réponds sous 24 h ouvrées.</p></header>
-    <div class="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 items-start">
+@php
+    $whatsapp = preg_replace('/\D/', '', (string) ($agence['whatsapp'] ?? ''));
+    $telephone = preg_replace('/\D/', '', (string) ($agence['telephone'] ?? $agence['whatsapp'] ?? ''));
+    $telephoneAffiche = $agence['telephone'] ?? $agence['whatsapp'] ?? null;
+@endphp
+<main id="main" class="pt-[78px] md:pt-[108px] pb-16 md:pb-24">
+  <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
+    <header class="max-w-3xl mb-8 md:mb-12">
+      <p class="eyebrow"><span class="idy-live-dot"></span>Un mot à Idy</p>
+      <h1 class="display text-[clamp(32px,5.5vw,56px)]">Parlons de votre prochaine sortie.</h1>
+      <p class="sec-sub text-[15.5px]">Une question, une envie sur mesure ou un doute sur une date ? Écrivez-moi, je vous réponds sous 24 h ouvrées.</p>
+    </header>
+
+    <div class="grid gap-8 lg:grid-cols-[.92fr_1.08fr] lg:gap-14 items-start">
       <section>
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
           @if ($whatsapp)
-            <a class="citem" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener"><span class="tile"><svg class="ic"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>{{ $agence['whatsapp'] }}</b></span></a>
+            <a class="citem citem-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Bonjour Idy, je souhaite des informations sur vos excursions au Sénégal.') }}" target="_blank" rel="noopener">
+              <span class="tile"><svg class="ic"><use href="#i-wa"/></svg></span>
+              <span class="flex-1"><small>Contacter via WhatsApp · le plus rapide</small><b>{{ $agence['whatsapp'] }}</b></span>
+              <svg class="ic !w-4 !h-4 text-faint"><use href="#i-arrow"/></svg>
+            </a>
+          @endif
+          @if ($telephone)
+            <a class="citem" href="tel:+{{ $telephone }}">
+              <span class="tile"><svg class="ic"><use href="#i-phone"/></svg></span>
+              <span class="flex-1"><small>Téléphone</small><b>{{ $telephoneAffiche }}</b></span>
+              <svg class="ic !w-4 !h-4 text-faint"><use href="#i-arrow"/></svg>
+            </a>
           @endif
           @if (filled($agence['email'] ?? null))
-            <a class="citem" href="mailto:{{ $agence['email'] }}"><span class="tile"><svg class="ic"><use href="#i-mail"/></svg></span><span><small>Email</small><b>{{ $agence['email'] }}</b></span></a>
+            <a class="citem" href="mailto:{{ $agence['email'] }}">
+              <span class="tile"><svg class="ic"><use href="#i-mail"/></svg></span>
+              <span class="flex-1"><small>Email</small><b>{{ $agence['email'] }}</b></span>
+              <svg class="ic !w-4 !h-4 text-faint"><use href="#i-arrow"/></svg>
+            </a>
           @endif
-          <div class="citem"><span class="tile"><svg class="ic"><use href="#i-pin"/></svg></span><span><small>Rendez-vous</small><b>Le point de départ dépend de l’excursion choisie.</b></span></div>
+          <div class="citem">
+            <span class="tile"><svg class="ic"><use href="#i-clock"/></svg></span>
+            <span><small>Disponibilité</small><b>{{ $agence['horaires'] ?? 'Lundi – samedi, 8h30 à 19h00 (GMT)' }}</b></span>
+          </div>
+          <div class="citem">
+            <span class="tile"><svg class="ic"><use href="#i-pin"/></svg></span>
+            <span><small>Rendez-vous</small><b>Prise en charge confirmée selon votre hôtel ou lieu choisi.</b></span>
+          </div>
         </div>
-        <div class="cta-band mt-10"><h2>Vous avez déjà une idée ?</h2><p>Indiquez la date et le nombre de voyageurs pour demander une réservation.</p><a class="btn btn-white mt-5" href="{{ route('reservations.create') }}">Demander une réservation <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+
+        <!-- Questions fréquentes accordéon -->
+        <div class="mt-8">
+          <p class="eyebrow">Questions fréquentes</p>
+          <div class="flex flex-col gap-2.5 mt-2">
+            <details class="faq-item">
+              <summary><span>Dois-je payer en ligne lors de ma demande ?</span><svg class="ic"><use href="#i-chev"/></svg></summary>
+              <p>Non. Votre demande ne vous engage à rien : Idy vérifie la disponibilité, vous confirme le tarif clair et vous organisez le règlement (Wave, Orange Money, Free Money ou carte) une fois tout validé ensemble.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Peut-on faire une sortie privée ou en famille ?</span><svg class="ic"><use href="#i-chev"/></svg></summary>
+              <p>Oui, bien sûr ! Indiquez-le simplement dans votre message ou dans le formulaire de demande afin qu’Idy adapte le rythme, le véhicule et les étapes.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Où se fait le départ de l’excursion ?</span><svg class="ic"><use href="#i-chev"/></svg></summary>
+              <p>Le lieu de prise en charge (votre hôtel, Dakar, Saly ou un point de rendez-vous précis) est défini directement avec Idy lors de la confirmation.</p>
+            </details>
+          </div>
+        </div>
       </section>
+
       <section class="formcard">
-        <h2 class="sec-title">Écrivez-nous</h2><p class="sec-sub mb-6">Pour une réponse rapide, vous pouvez également nous écrire sur WhatsApp.</p>
+        <p class="eyebrow">Message direct</p>
+        <h2 class="sec-title !text-[26px]">Écrire à Idy</h2>
+        <p class="sec-sub mb-6">Précisez vos dates ou votre question pour recevoir une réponse personnalisée.</p>
         @if ($whatsapp || filled($agence['email'] ?? null))
-        <form id="contactWhatsAppForm" data-whatsapp="{{ $whatsapp }}" data-email="{{ $agence['email'] ?? '' }}">
-          <div class="field"><label for="contact-name">Nom complet</label><input id="contact-name" type="text" placeholder="Votre nom" autocomplete="name" required></div>
-          <div class="field"><label for="contact-email">Adresse email</label><input id="contact-email" type="email" placeholder="vous@exemple.com" autocomplete="email"></div>
-          <div class="field"><label for="contact-message">Votre message</label><textarea id="contact-message" placeholder="Votre question ou demande particulière…" required></textarea></div>
-          <p class="formnote mb-4"><svg class="ic"><use href="#i-shield"/></svg>Vos informations servent uniquement à répondre à votre demande.</p>
-          <button class="btn btn-p w-full" type="submit"><svg class="ic"><use href="{{ $whatsapp ? '#i-wa' : '#i-mail' }}"/></svg>{{ $whatsapp ? 'Écrire à Idy sur WhatsApp' : 'Préparer un email pour Idy' }}</button>
-        </form>
+          <form id="contactWhatsAppForm" data-whatsapp="{{ $whatsapp }}" data-email="{{ $agence['email'] ?? '' }}" novalidate>
+            <div class="field"><label for="contact-name">Nom complet</label><input id="contact-name" data-contact-name type="text" placeholder="Votre nom" autocomplete="name" required><small class="err">Indiquez votre nom.</small></div>
+            <div class="field"><label for="contact-email">Adresse email <span class="text-faint font-normal">(facultatif)</span></label><input id="contact-email" data-contact-email type="email" placeholder="vous@exemple.com" autocomplete="email"><small class="err">Adresse email invalide.</small></div>
+            <div class="field"><label for="contact-message">Votre message</label><textarea id="contact-message" data-contact-message placeholder="Votre question ou demande particulière…" required></textarea><small class="err">Votre message doit contenir au moins 10 caractères.</small></div>
+            <p class="formnote mb-4"><svg class="ic"><use href="#i-shield"/></svg>Vos informations servent uniquement à répondre à votre demande.</p>
+            <button class="btn {{ $whatsapp ? 'btn-wa' : 'btn-clay' }} w-full" type="submit"><svg class="ic"><use href="{{ $whatsapp ? '#i-wa' : '#i-mail' }}"/></svg>{{ $whatsapp ? 'Écrire à Idy sur WhatsApp' : 'Préparer un email pour Idy' }}</button>
+          </form>
+          <div class="cta-band mt-6">
+            <h2 class="!text-[23px]">Vous savez déjà où partir ?</h2>
+            <p class="!text-[13.5px]">Choisissez votre date et le nombre de voyageurs en moins d’une minute.</p>
+            <a class="btn btn-white btn-s mt-4" href="{{ route('reservations.create') }}">Demander une sortie <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
         @else
-          <div class="empty"><svg class="ic"><use href="#i-mail"/></svg><h3>Le contact direct arrive bientôt</h3><p>En attendant, envoyez une demande de sortie pour qu’Idy puisse vous recontacter.</p><a class="btn btn-p" href="{{ route('reservations.create') }}">Demander une sortie</a></div>
+          <div class="empty !border-0 !p-4">
+            <svg class="ic"><use href="#i-send"/></svg>
+            <h3>Envoyer une demande en ligne</h3>
+            <p>Choisissez une sortie, vos dates et le nombre de voyageurs : Idy vous recontacte sous 24 h ouvrées.</p>
+            <a class="btn btn-clay" href="{{ route('reservations.create') }}">Demander une sortie <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
         @endif
       </section>
     </div>
   </div>
 </main>
 @endsection
-
-@push('scripts')
-<script>
-document.getElementById('contactWhatsAppForm')?.addEventListener('submit', function (event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const nom = document.getElementById('contact-name').value.trim();
-  const email = document.getElementById('contact-email').value.trim();
-  const message = document.getElementById('contact-message').value.trim();
-  const texte = [`Bonjour, je m'appelle ${nom}.`, email ? `Mon email : ${email}.` : '', message].filter(Boolean).join('\n');
-  if (form.dataset.whatsapp) {
-    window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
-  } else {
-    const sujet = encodeURIComponent('Message depuis le site d’Idy');
-    window.location.href = `mailto:${form.dataset.email}?subject=${sujet}&body=${encodeURIComponent(texte)}`;
-  }
-});
-</script>
-@endpush

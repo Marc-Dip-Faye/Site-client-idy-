@@ -30,6 +30,12 @@ ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
     PHP_OPCACHE_ENABLE=1 \
+    PHP_OPCACHE_VALIDATE_TIMESTAMPS=0 \
+    PHP_OPCACHE_MEMORY_CONSUMPTION=128 \
+    PHP_OPCACHE_MAX_ACCELERATED_FILES=10000 \
+    AUTORUN_ENABLED=true \
+    AUTORUN_LARAVEL_OPTIMIZE=true \
+    AUTORUN_LARAVEL_MIGRATION=false \
     NGINX_HTTP_PORT=10000 \
     HEALTHCHECK_PATH=/up
 
@@ -38,13 +44,16 @@ COPY --chown=www-data:www-data . .
 COPY --chown=www-data:www-data --from=assets /app/public/build ./public/build
 
 RUN mkdir -p \
+    storage/app/public \
     storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/testing \
     storage/framework/views \
     storage/logs \
     bootstrap/cache \
+    && ln -sfn /var/www/html/storage/app/public /var/www/html/public/storage \
     && chown -R www-data:www-data storage bootstrap/cache \
-    && composer dump-autoload --no-dev --optimize
+    && composer dump-autoload --no-dev --optimize \
+    && php artisan view:cache
 
 EXPOSE 10000

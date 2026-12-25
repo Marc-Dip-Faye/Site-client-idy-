@@ -3,18 +3,20 @@
 namespace App\Services;
 
 use App\Contracts\ReservationRequestLinkGenerator;
+use App\Models\Parametre;
 use App\Models\Reservation;
 
 final class WhatsAppReservationRequestLink implements ReservationRequestLinkGenerator
 {
     public function pourDemande(Reservation $reservation): string
     {
-        $numero = preg_replace('/\D/', '', (string) config('teranga.agence.whatsapp'));
+        $numero = preg_replace('/\D/', '', (string) (Parametre::agence()['whatsapp'] ?? ''));
 
         if ($numero === '') {
             return '';
         }
 
+        $reservation->loadMissing('excursion');
         $excursion = $reservation->excursion;
         $date = $reservation->date_excursion->format('d/m/Y');
         $message = implode("\n", array_filter([

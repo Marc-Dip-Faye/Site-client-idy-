@@ -1,22 +1,36 @@
-@php($pageActive = trim($__env->yieldContent('page')))
+@php
+  $pageActive = trim($__env->yieldContent('page'));
+@endphp
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<meta name="theme-color" content="#FBF9F5">
+<meta name="theme-color" content="#0C1F26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Idy Sénégal">
 <title>@yield('title', 'Idy — Guide local au Sénégal')</title>
 <meta name="description" content="@yield('description', 'Partez à la découverte du Sénégal avec Idy, votre guide local. Excursions à Gorée, au Lac Rose, au Saloum et ailleurs.')">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23A9553B'/%3E%3Cpath d='M26 17h12v5h-3.5v20H38v5H26v-5h3.5V22H26z' fill='%23FBF9F5'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet"></noscript>
-@vite(['resources/css/app.css'])
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet"></noscript>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 @stack('head')
 </head>
-<body class="{{ $pageActive === 'home' ? '' : 'page-interne' }}">
+<body class="{{ $pageActive === 'home' ? 'page-home' : 'page-interne' }} {{ $pageActive === 'excursion' ? 'has-sticky-cta' : '' }}">
+
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[500] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow" href="#main">Aller au contenu principal</a>
 
 @include('partials.svg-sprite')
 
@@ -25,18 +39,15 @@
 @yield('content')
 
 @include('partials.footer', ['pageActive' => $pageActive])
-@include('partials.tabbar', ['pageActive' => $pageActive])
+@if ($pageActive !== 'excursion')
+  @include('partials.tabbar', ['pageActive' => $pageActive])
+@endif
 
 <div id="toastHost" class="fixed z-[400] right-3.5 left-3.5 md:left-auto md:right-[22px] flex flex-col gap-2.5 md:max-w-[380px]" aria-live="polite"></div>
 @include('partials.info-modal')
-<noscript><div class="fixed bottom-4 inset-x-4 z-[999] bg-white border border-sea p-3.5 text-sm">Activez JavaScript pour réserver et explorer les excursions.</div></noscript>
+@include('partials.pwa-install')
 
 @stack('modals')
-
-@if ($pageActive !== 'home')
-  @include('partials.scripts.base')
-@endif
-
 @stack('scripts')
 </body>
 </html>

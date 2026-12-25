@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface ExcursionRepositoryInterface
 {
-    public function toutesActives(): Collection;
-
     public function trouverActiveParSlug(string $slug): ?Excursion;
 
     public function paginerActives(FiltresExcursionData $filtres, int $parPage): LengthAwarePaginator;
@@ -22,6 +20,4 @@ interface ExcursionRepositoryInterface
     public function catalogueComplet(): Collection;
 
     public function similaires(Excursion $excursion, int $limite = 3): Collection;
-
-    public function prochainDepart(): ?Excursion;
 }

@@ -15,16 +15,22 @@ class StoreReservationRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $cleanString = fn (string $key): mixed => is_string($this->input($key))
+            ? trim($this->input($key))
+            : $this->input($key);
+
+        $whatsapp = $this->input('whatsapp');
+
         $this->merge([
-            'nom' => $this->nom !== null ? trim($this->nom) : null,
-            'email' => $this->email !== null ? trim($this->email) : null,
-            'lieu_depart' => $this->lieu_depart !== null ? trim($this->lieu_depart) : null,
-            'message' => $this->message !== null ? trim($this->message) : null,
-            'whatsapp' => $this->whatsapp !== null ? preg_replace('/[^\d+]/', '', $this->whatsapp) : null,
+            'nom' => $cleanString('nom'),
+            'email' => $cleanString('email'),
+            'lieu_depart' => $cleanString('lieu_depart'),
+            'message' => $cleanString('message'),
+            'whatsapp' => is_string($whatsapp) ? preg_replace('/[^\d+]/', '', $whatsapp) : $whatsapp,
         ]);
 
         foreach (['email', 'message', 'lieu_depart'] as $field) {
-            if ($this->{$field} === '') {
+            if ($this->input($field) === '') {
                 $this->merge([$field => null]);
             }
         }
@@ -36,12 +42,15 @@ class StoreReservationRequest extends FormRequest
         $horizon = (int) config('teranga.reservation.horizon_jours');
         $voyageursMax = (int) config('teranga.reservation.voyageurs_max');
 
+        $dateMin = now()->addDays($delai)->toDateString();
+        $dateMax = now()->addDays($horizon)->toDateString();
+
         return [
-            'excursion_id' => ['required', Rule::exists('excursions', 'id')->where('actif', true)],
+            'excursion_id' => ['required', 'integer', Rule::exists('excursions', 'id')->where('actif', true)],
             'nom' => ['required', 'string', 'min:3', 'max:120'],
-            'whatsapp' => ['required', 'regex:/^\+?\d{8,15}$/'],
-            'email' => ['nullable', 'email'],
-            'date_excursion' => ['required', 'date', 'after_or_equal:today +'.$delai.' days', 'before_or_equal:today +'.$horizon.' days'],
+            'whatsapp' => ['required', 'string', 'regex:/^\+?\d{8,15}$/'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
+            'date_excursion' => ['required', 'date', 'after_or_equal:'.$dateMin, 'before_or_equal:'.$dateMax],
             'voyageurs' => ['required', 'integer', 'min:1', 'max:'.$voyageursMax],
             'lieu_depart' => ['nullable', 'string', 'max:200'],
             'message' => ['nullable', 'string', 'max:1000'],

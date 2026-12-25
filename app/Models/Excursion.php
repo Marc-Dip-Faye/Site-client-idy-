@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CategorieExcursion;
 use App\Enums\DureeExcursion;
+use App\Support\CatalogueCache;
 use Database\Factories\ExcursionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -51,11 +52,37 @@ class Excursion extends Model
                 $excursion->region,
             ])));
         });
+
+        static::saved(fn () => CatalogueCache::oublier());
+        static::deleted(fn () => CatalogueCache::oublier());
     }
 
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);
+    }
+
+    public function avis(): HasMany
+    {
+        return $this->hasMany(Avis::class);
+    }
+
+    public function recalculerNote(): void
+    {
+        $stats = $this->avis()
+            ->publies()
+            ->selectRaw('count(*) as total, coalesce(avg(note), 0) as moyenne')
+            ->first();
+
+        $total = (int) ($stats->total ?? 0);
+        $moyenne = $total > 0 ? round((float) $stats->moyenne, 1) : 0.0;
+
+        $this->forceFill([
+            'note' => $moyenne,
+            'avis_count' => $total,
+        ])->saveQuietly();
+
+        CatalogueCache::oublier();
     }
 
     public function scopeActif(Builder $query): Builder
@@ -135,11 +162,6 @@ class Excursion extends Model
         return Attribute::get(fn (): string => number_format((float) $this->note, 1, ',', ' '));
     }
 
-    public function getImageUrlAttribute(): ?string
-    {
-        return $this->image ? asset('storage/'.$this->image) : null;
-    }
-
     /**
      * Photographie de couverture : lien saisi par l'administration, sinon
      * visuel éditorial de la région, sinon de la catégorie.
@@ -149,6 +171,7 @@ class Excursion extends Model
         return Attribute::get(function (): ?string {
             $candidats = [
                 $this->photo_url,
+                config('teranga.regions.'.$this->region.'.photo'),
                 config('teranga.photos.regions.'.$this->region),
                 config('teranga.photos.categories.'.($this->categorie?->value ?? '')),
             ];
@@ -173,7 +196,12 @@ class Excursion extends Model
     /** URL adaptée à la largeur réellement affichée par le navigateur. */
     public function photoPourLargeur(int $largeur): ?string
     {
-        $url = $this->photo;
+        return self::optimiserUrlPhoto($this->photo, $largeur);
+    }
+
+    public static function optimiserUrlPhoto(?string $url, int $largeur): ?string
+    {
+        $url = self::urlPhoto($url);
         $parts = $url ? parse_url($url) : false;
         $host = is_array($parts) ? strtolower((string) ($parts['host'] ?? '')) : '';
 
@@ -182,7 +210,7 @@ class Excursion extends Model
         }
 
         parse_str($parts['query'] ?? '', $query);
-        $query['w'] = min(1800, max(320, $largeur));
+        $query['w'] = min(1800, max(160, $largeur));
         $query['q'] = 75;
 
         if ($host === 'images.unsplash.com') {
@@ -199,7 +227,7 @@ class Excursion extends Model
     /**
      * Galerie de liens validés, dans l'ordre saisi par l'administration.
      *
-     * @return array<int, array{url: string, alt: string, legende: ?string}>
+     * @return array<int, array{url: string, url_medium: string, url_large: string, alt: string, legende: ?string}>
      */
     public function galeriePhotos(): array
     {
@@ -221,7 +249,9 @@ class Excursion extends Model
             }
 
             $photos[] = [
-                'url' => $url,
+                'url' => self::optimiserUrlPhoto($url, 960) ?? $url,
+                'url_medium' => self::optimiserUrlPhoto($url, 640) ?? $url,
+                'url_large' => self::optimiserUrlPhoto($url, 1440) ?? $url,
                 'alt' => $legende ?? $this->texteAlternatifPhoto(),
                 'legende' => $legende,
             ];
@@ -234,6 +264,18 @@ class Excursion extends Model
     {
         $url = trim((string) $url);
 
-        return preg_match('#^https?://#i', $url) === 1 ? $url : null;
+        if ($url === '') {
+            return null;
+        }
+
+        if (str_starts_with($url, '/storage/') && ! str_contains($url, '..') && preg_match('#^/storage/[a-zA-Z0-9/_\.\-]+$#', $url) === 1) {
+            return $url;
+        }
+
+        if (preg_match('#^https?://#i', $url) !== 1) {
+            return null;
+        }
+
+        return filter_var($url, FILTER_VALIDATE_URL) !== false ? $url : null;
     }
 }

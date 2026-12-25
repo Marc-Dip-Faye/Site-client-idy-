@@ -3,15 +3,11 @@
 namespace App\Notifications;
 
 use App\Models\Reservation;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class NouvelleReservation extends Notification implements ShouldQueue
+class NouvelleReservation extends Notification
 {
-    use Queueable;
-
     public function __construct(public Reservation $reservation) {}
 
     public function via(object $notifiable): array
@@ -22,6 +18,7 @@ class NouvelleReservation extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $reservation = $this->reservation;
+        $reservation->loadMissing('excursion');
 
         $mail = (new MailMessage)
             ->subject('Nouvelle demande de réservation : '.$reservation->reference)
@@ -37,13 +34,16 @@ class NouvelleReservation extends Notification implements ShouldQueue
         }
 
         if ($reservation->email) {
-            $mail->line('Email : '.$reservation->email);
+            $mail->replyTo($reservation->email, $reservation->nom)
+                ->line('Email : '.$reservation->email);
         }
 
         if ($reservation->message) {
             $mail->line('Message : '.$reservation->message);
         }
 
-        return $mail->line('Référence : '.$reservation->reference);
+        return $mail
+            ->line('Référence : '.$reservation->reference)
+            ->action('Voir tous les détails dans l’espace admin', route('admin.reservations.show', $reservation));
     }
 }
