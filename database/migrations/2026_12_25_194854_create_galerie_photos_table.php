@@ -6,8 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
+        if (Schema::hasTable('galerie_photos')) {
+            return;
+        }
+
         Schema::create('galerie_photos', function (Blueprint $table) {
             $table->id();
             $table->string('titre', 140);

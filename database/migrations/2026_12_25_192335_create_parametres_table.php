@@ -6,8 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
+        if (Schema::hasTable('parametres')) {
+            return;
+        }
+
         Schema::create('parametres', function (Blueprint $table) {
             $table->string('cle', 80)->primary();
             $table->text('valeur')->nullable();

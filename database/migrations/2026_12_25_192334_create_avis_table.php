@@ -6,8 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
+        if (Schema::hasTable('avis')) {
+            return;
+        }
+
         Schema::create('avis', function (Blueprint $table) {
             $table->id();
             $table->foreignId('excursion_id')->nullable()->constrained()->cascadeOnDelete();

@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
         // Migration exécutée une seule fois : nettoie les anciennes données de démo avant la mise en ligne,

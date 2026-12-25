@@ -6,12 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
         Schema::table('reservations', function (Blueprint $table) {
-            $table->timestamp('vu_le')->nullable()->after('photo_alt');
-            $table->text('note_admin')->nullable()->after('vu_le');
-            $table->index('vu_le');
+            if (! Schema::hasColumn('reservations', 'vu_le')) {
+                $table->timestamp('vu_le')->nullable()->after('photo_alt');
+                $table->index('vu_le');
+            }
+
+            if (! Schema::hasColumn('reservations', 'note_admin')) {
+                $table->text('note_admin')->nullable()->after('vu_le');
+            }
         });
     }
 

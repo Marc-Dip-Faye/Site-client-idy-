@@ -6,8 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
+        if (Schema::hasTable('destinations')) {
+            return;
+        }
+
         Schema::create('destinations', function (Blueprint $table) {
             $table->id();
             $table->string('nom')->unique();
