@@ -35,13 +35,17 @@ ENV APP_ENV=production \
     PHP_OPCACHE_MAX_ACCELERATED_FILES=10000 \
     AUTORUN_ENABLED=true \
     AUTORUN_LARAVEL_OPTIMIZE=true \
-    AUTORUN_LARAVEL_MIGRATION=false \
+    AUTORUN_LARAVEL_MIGRATION=true \
     NGINX_HTTP_PORT=10000 \
     HEALTHCHECK_PATH=/up
 
 COPY --chown=www-data:www-data --from=vendor /var/www/html/vendor ./vendor
 COPY --chown=www-data:www-data . .
 COPY --chown=www-data:www-data --from=assets /app/public/build ./public/build
+
+USER root
+COPY --chmod=755 docker/entrypoint.d/90-idy-seed.sh /etc/entrypoint.d/90-idy-seed.sh
+USER www-data
 
 RUN mkdir -p \
     storage/app/public \

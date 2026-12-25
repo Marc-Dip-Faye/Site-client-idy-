@@ -10,6 +10,10 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
+        if (User::query()->exists()) {
+            return;
+        }
+
         $email = env('ADMIN_EMAIL', 'idy@gmail.com');
         $password = env('ADMIN_PASSWORD', 'idy@marc2026');
 
@@ -19,12 +23,10 @@ class AdminSeeder extends Seeder
             return;
         }
 
-        User::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => env('ADMIN_NAME', 'Idy'),
-                'password' => Hash::make($password),
-            ],
-        );
+        User::create([
+            'name' => env('ADMIN_NAME', 'Idy'),
+            'email' => $email,
+            'password' => Hash::make($password),
+        ]);
     }
 }
