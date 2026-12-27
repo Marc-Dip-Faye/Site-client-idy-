@@ -39,7 +39,11 @@ enum TriExcursion: string
             // Le slug normalisé conserve un tri A–Z cohérent pour les accents
             // sur PostgreSQL comme sur SQLite.
             self::Nom => $query->orderBy('slug'),
-            self::Note => $query->orderByDesc('note')->orderByDesc('avis_count')->orderBy('nom'),
+            self::Note => $query
+                ->orderByRaw('case when note is null then 1 else 0 end')
+                ->orderByDesc('note')
+                ->orderByDesc('avis_count')
+                ->orderBy('nom'),
             self::Duree => $query
                 ->orderByRaw("case duree when 'demi_journee' then 1 when 'journee' then 2 else 3 end")
                 ->ordonnees()

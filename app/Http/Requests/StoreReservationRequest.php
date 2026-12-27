@@ -3,8 +3,12 @@
 namespace App\Http\Requests;
 
 use App\DTO\CreerReservationData;
+use App\Models\Excursion;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
+use Throwable;
 
 class StoreReservationRequest extends FormRequest
 {
@@ -87,6 +91,35 @@ class StoreReservationRequest extends FormRequest
             'max.numeric' => 'Le champ :attribute ne peut pas dépasser :max.',
             'min.string' => 'Le champ :attribute est trop court (minimum :min caractères).',
             'max.string' => 'Le champ :attribute est trop long (maximum :max caractères).',
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                if ($validator->errors()->hasAny(['excursion_id', 'date_excursion'])) {
+                    return;
+                }
+
+                $excursion = Excursion::query()->find((int) $this->input('excursion_id'));
+                if ($excursion?->slug !== 'marche-de-ngueniene') {
+                    return;
+                }
+
+                try {
+                    $date = Carbon::parse((string) $this->input('date_excursion'));
+                } catch (Throwable) {
+                    return;
+                }
+
+                if (! $date->isWednesday()) {
+                    $validator->errors()->add(
+                        'date_excursion',
+                        'Le marché de Ngueniène n’a lieu que le mercredi. Veuillez choisir un mercredi.',
+                    );
+                }
+            },
         ];
     }
 

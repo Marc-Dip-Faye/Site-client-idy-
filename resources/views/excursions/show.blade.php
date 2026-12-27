@@ -5,22 +5,35 @@
     $messageWhatsApp = rawurlencode('Bonjour Idy, je souhaite des informations sur l’excursion '.$excursion->nom.'.');
     $paragraphes = array_values(array_filter(preg_split('/\R{2,}/', trim((string) $excursion->description))));
     $galerie = $excursion->galeriePhotos();
+    $creditCouverture = $excursion->photoCouvertureCredit();
+    $creditsPhotos = $excursion->creditsPhotos();
     $photos = array_merge(
         $excursion->photo ? [[
             'url' => $excursion->photoPourLargeur(960) ?? $excursion->photo,
             'url_medium' => $excursion->photoPourLargeur(640) ?? $excursion->photo,
-            'url_large' => $excursion->photoPourLargeur(1440) ?? $excursion->photo,
+            'url_large' => $excursion->photoPourLargeur(1600) ?? $excursion->photo,
             'alt' => $excursion->texteAlternatifPhoto(),
-            'legende' => null,
+            'legende' => $excursion->photo_alt ?: null,
+            'auteur' => $creditCouverture['auteur'] ?? null,
+            'licence' => $creditCouverture['licence'] ?? null,
+            'licence_url' => $creditCouverture['licence_url'] ?? null,
+            'source' => $creditCouverture['source'] ?? null,
         ]] : [],
         $galerie
     );
     $photosHero = array_slice($photos, 0, 3);
-    $photosLightbox = array_map(fn (array $p): array => [
-        'url' => $p['url_large'],
-        'alt' => $p['alt'],
-        'legende' => $p['legende'],
-    ], $photos);
+    $photosLightbox = array_map(function (array $p): array {
+        $credit = implode(' · ', array_filter([
+            filled($p['auteur'] ?? null) ? '© '.$p['auteur'] : null,
+            $p['licence'] ?? null,
+        ]));
+
+        return [
+            'url' => $p['url_large'],
+            'alt' => $p['alt'],
+            'legende' => trim(implode(' — ', array_filter([$p['legende'] ?? $p['alt'], $credit]))),
+        ];
+    }, $photos);
 @endphp
 
 @section('page', 'excursion')
@@ -73,8 +86,9 @@
         <span class="show-counter" id="showCounter">1 / {{ count($photos) }}</span>
       @endif
     @else
-      <div class="aspect-[4/3] bg-mist2" role="img" aria-label="Illustration de {{ $excursion->nom }}">
+      <div class="relative aspect-[4/3] bg-mist2" role="img" aria-label="Illustration de {{ $excursion->nom }}">
         <svg class="scene"><use href="#{{ $excursion->scene_symbol }}"/></svg>
+        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#0C1F26]/72 backdrop-blur-sm text-mist text-[11.5px] font-medium">Photos du lieu à venir</span>
       </div>
     @endif
   </div>
@@ -133,6 +147,11 @@
           </button>
         @endif
       </section>
+    @else
+      <div class="hidden md:block relative mt-7 rounded-[24px] overflow-hidden border border-line aspect-[21/8] bg-mist2" role="img" aria-label="Illustration de {{ $excursion->nom }}">
+        <svg class="scene"><use href="#{{ $excursion->scene_symbol }}"/></svg>
+        <span class="absolute bottom-4 left-5 px-3.5 py-1.5 rounded-full bg-[#0C1F26]/72 backdrop-blur-sm text-mist text-[12px] font-medium">Photos du lieu prochainement ajoutées par Idy</span>
+      </div>
     @endif
 
     <!-- Bandeau d'infos clés scannable -->
@@ -149,7 +168,7 @@
         <span class="tile"><svg class="ic"><use href="#i-compass"/></svg></span>
         <span><small>Niveau</small><b>{{ $excursion->niveau ?: 'Tous niveaux' }}</b></span>
       </div>
-      @if ((float) $excursion->note > 0)
+      @if ($excursion->note !== null && (float) $excursion->note > 0)
         <div class="hl-tile">
           <span class="tile"><svg class="ic st"><use href="#i-star"/></svg></span>
           <span><small>Avis</small><b>{{ $excursion->note_formate }} / 5 ({{ $excursion->avis_count }})</b></span>
@@ -219,6 +238,35 @@
                 </figure>
               @endforeach
             </div>
+          </section>
+        @endif
+
+        @if (count($creditsPhotos) > 0)
+          <section class="place-section" aria-labelledby="credits-title">
+            <p class="eyebrow">Attribution</p>
+            <h2 class="font-serif text-[20px]" id="credits-title">Crédits photos</h2>
+            <ul class="mt-3 space-y-2 text-[12.5px] text-soft">
+              @foreach ($creditsPhotos as $credit)
+                <li class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 leading-relaxed">
+                  <b class="text-ink font-medium">{{ $credit['legende'] }}</b>
+                  @if (filled($credit['auteur']))
+                    <span>— par {{ $credit['auteur'] }}</span>
+                  @endif
+                  @if (filled($credit['licence']))
+                    <span>·
+                      @if (filled($credit['licence_url']))
+                        <a href="{{ $credit['licence_url'] }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-clay">{{ $credit['licence'] }}</a>
+                      @else
+                        {{ $credit['licence'] }}
+                      @endif
+                    </span>
+                  @endif
+                  @if (filled($credit['source']))
+                    <span>· <a href="{{ $credit['source'] }}" target="_blank" rel="noopener noreferrer" class="text-sea font-medium hover:text-clay underline">Source (Wikimedia Commons)</a></span>
+                  @endif
+                </li>
+              @endforeach
+            </ul>
           </section>
         @endif
 

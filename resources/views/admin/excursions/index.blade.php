@@ -58,7 +58,7 @@
 
         <div class="flex flex-wrap items-center gap-2 mt-2.5">
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF6E4] text-sun text-[11.5px] font-semibold">
-            ★ {{ $excursion->avis_count > 0 ? $excursion->note_formate.' / 5' : 'Nouvelle' }}
+            ★ {{ $excursion->note !== null && $excursion->avis_count > 0 ? $excursion->note_formate.' / 5' : 'Aucune note' }}
             <span class="text-soft font-normal">({{ $excursion->avis_count }} avis)</span>
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mist text-soft text-[11.5px] font-medium border border-line">

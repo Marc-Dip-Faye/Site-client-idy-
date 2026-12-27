@@ -97,6 +97,9 @@ self.addEventListener('fetch', (event) => {
     // 2. Images (Unsplash, Pexels, uploads locaux /storage) -> Stale-While-Revalidate
     const isImage = request.destination === 'image'
         || url.pathname.startsWith('/storage/')
+        || url.hostname === 'commons.wikimedia.org'
+        || url.hostname === 'upload.wikimedia.org'
+        || url.hostname === 'thumb.wikimedia.org'
         || url.hostname === 'images.unsplash.com'
         || url.hostname === 'images.pexels.com';
 

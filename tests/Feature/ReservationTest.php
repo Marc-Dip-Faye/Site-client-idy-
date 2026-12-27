@@ -168,4 +168,40 @@ class ReservationTest extends TestCase
         $this->postJson('/reservations', $payload)->assertCreated();
         $this->postJson('/reservations', $payload)->assertTooManyRequests();
     }
+
+    public function test_le_marche_de_ngueniene_ne_peut_etre_reserve_que_le_mercredi(): void
+    {
+        Notification::fake();
+
+        $ngueniene = Excursion::factory()->create([
+            'slug' => 'marche-de-ngueniene',
+            'nom' => 'Marché de Ngueniène',
+            'region' => 'Thiès',
+            'actif' => true,
+        ]);
+
+        $mercredi = now()->addDays(2)->startOfDay();
+        while (! $mercredi->isWednesday()) {
+            $mercredi->addDay();
+        }
+        $jeudi = $mercredi->copy()->addDay();
+
+        // Un jeudi doit être refusé.
+        $this->postJson('/reservations', $this->payloadValide($ngueniene, [
+            'date_excursion' => $jeudi->toDateString(),
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['date_excursion']);
+
+        $this->assertDatabaseCount('reservations', 0);
+
+        // Un mercredi doit être accepté.
+        $this->postJson('/reservations', $this->payloadValide($ngueniene, [
+            'date_excursion' => $mercredi->toDateString(),
+        ]))
+            ->assertCreated()
+            ->assertJsonPath('data.excursion.slug', 'marche-de-ngueniene');
+
+        $this->assertDatabaseCount('reservations', 1);
+    }
 }

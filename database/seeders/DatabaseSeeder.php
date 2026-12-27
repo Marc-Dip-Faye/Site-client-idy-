@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Excursion;
 use App\Models\Parametre;
 use Illuminate\Database\Seeder;
 
@@ -10,6 +11,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(AdminSeeder::class);
+
+        // En production, peuple les 9 excursions réelles (et leurs 4 régions) une première fois
+        // sans écraser ensuite les ajouts/modifications réalisés par Idy dans l'admin.
+        if (! Excursion::query()->exists()) {
+            $this->call(ExcursionSeeder::class);
+        }
+
         $this->call(AvisSeeder::class);
 
         $defaults = [

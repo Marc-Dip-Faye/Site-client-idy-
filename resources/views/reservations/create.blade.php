@@ -5,9 +5,15 @@
 @section('description', 'Choisissez une sortie, une date et le nombre de voyageurs. Idy vous recontacte pour confirmer les détails.')
 
 @php
-    $dateMin = now()->addDays($delai)->toDateString();
+    $dateMinCarbon = now()->addDays($delai)->startOfDay();
+    $dateMin = $dateMinCarbon->toDateString();
     $dateMax = now()->addDays($horizon)->toDateString();
-    $dateDefault = old('date_excursion', $dateMin);
+    $prochainMercredi = $dateMinCarbon->copy();
+    while (! $prochainMercredi->isWednesday()) {
+        $prochainMercredi->addDay();
+    }
+    $estMercrediUniquement = $selection?->slug === 'marche-de-ngueniene';
+    $dateDefault = old('date_excursion', $estMercrediUniquement ? $prochainMercredi->toDateString() : $dateMin);
     $voyageursDefault = (int) old('voyageurs', 2);
     $quickDates = [
         ['label' => 'Demain', 'date' => now()->addDays(max(1, $delai))->toDateString()],
@@ -123,6 +129,8 @@
                   <option value="" disabled @selected(old('excursion_id', $selection?->id) === null)>Choisissez une sortie</option>
                   @foreach ($catalogue as $item)
                     <option value="{{ $item->id }}"
+                      data-slug="{{ $item->slug }}"
+                      data-jour-unique="{{ $item->slug === 'marche-de-ngueniene' ? '3' : '' }}"
                       data-nom="{{ $item->nom }}"
                       data-photo="{{ $item->photoPourLargeur(640) }}"
                       data-photo-alt="{{ $item->texteAlternatifPhoto() }}"
@@ -142,9 +150,12 @@
                     min="{{ $dateMin }}"
                     max="{{ $dateMax }}"
                     value="{{ $dateDefault }}">
-                  <div class="flex flex-wrap gap-1.5 mt-2" aria-label="Dates rapides">
+                  <p id="dateMercrediHint" class="{{ $estMercrediUniquement ? '' : 'hidden' }} text-[12px] font-semibold text-clay mt-1.5">
+                    Le marché de Ngueniène n’a lieu que le mercredi.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mt-2" id="quickDatesRow" aria-label="Dates rapides">
                     @foreach ($quickDates as $qd)
-                      <button type="button" class="quick-chip {{ $dateDefault === $qd['date'] ? 'active' : '' }}" data-quick-date="{{ $qd['date'] }}">{{ $qd['label'] }}</button>
+                      <button type="button" class="quick-chip {{ $dateDefault === $qd['date'] ? 'active' : '' }}" data-quick-date="{{ $qd['date'] }}" data-default-label="{{ $qd['label'] }}" data-default-date="{{ $qd['date'] }}">{{ $qd['label'] }}</button>
                     @endforeach
                   </div>
                 </div>

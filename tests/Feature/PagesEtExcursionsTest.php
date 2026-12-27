@@ -6,6 +6,7 @@ use App\Enums\CategorieExcursion;
 use App\Enums\DureeExcursion;
 use App\Models\Excursion;
 use App\Models\GaleriePhoto;
+use Database\Seeders\ExcursionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -83,5 +84,70 @@ class PagesEtExcursionsTest extends TestCase
             ->assertSee('Ruelles de Gorée')
             ->assertDontSee('Dunes de Lompoul')
             ->assertDontSee('Photo masquée');
+    }
+
+    public function test_le_seeder_ne_garde_que_les_8_lieux_actifs_gere_sans_photo_sans_note_et_affiche_les_credits(): void
+    {
+        $ancien = Excursion::factory()->create([
+            'slug' => 'desert-de-lompoul',
+            'nom' => 'Désert de Lompoul',
+            'actif' => true,
+        ]);
+        $ngueniene = Excursion::factory()->create([
+            'slug' => 'marche-de-ngueniene',
+            'nom' => 'Marché de Ngueniène',
+            'actif' => true,
+        ]);
+
+        $this->seed(ExcursionSeeder::class);
+
+        // Les anciens lieux (dont Ngueniène) sont désactivés sans être supprimés.
+        $this->assertDatabaseHas('excursions', ['id' => $ancien->id, 'actif' => false]);
+        $this->assertDatabaseHas('excursions', ['id' => $ngueniene->id, 'actif' => false]);
+        $this->assertSame(8, Excursion::actif()->count());
+
+        // Les lieux inactifs n'apparaissent plus sur les listes ni sur leur fiche.
+        $this->get('/excursions')
+            ->assertOk()
+            ->assertDontSee('Désert de Lompoul')
+            ->assertDontSee('Marché de Ngueniène')
+            ->assertSee('Île de Gorée');
+        $this->get('/excursions/desert-de-lompoul')->assertNotFound();
+        $this->get('/excursions/marche-de-ngueniene')->assertNotFound();
+
+        // Aucune note inventée et 2 vraies photos Wikimedia + crédits sur le Monument de la Renaissance.
+        $monument = Excursion::where('slug', 'monument-de-la-renaissance-africaine')->firstOrFail();
+        $this->assertNull($monument->note);
+        $this->assertSame(0, $monument->avis_count);
+        $this->assertNotNull($monument->photo);
+        $this->assertCount(2, $monument->creditsPhotos());
+
+        $this->get('/excursions/monument-de-la-renaissance-africaine')
+            ->assertOk()
+            ->assertSee('Monument de la Renaissance africaine')
+            ->assertSee('Crédits photos')
+            ->assertSee('Gromane')
+            ->assertSee('Richard N Horne')
+            ->assertDontSee('0,0 / 5');
+
+        // Une excursion sans photo reste gérée proprement sans image inventée.
+        $sansPhoto = Excursion::factory()->create([
+            'slug' => 'lieu-sans-photo',
+            'nom' => 'Lieu sans photo',
+            'photo_url' => null,
+            'note' => null,
+            'avis_count' => 0,
+            'actif' => true,
+        ]);
+        $this->assertNull($sansPhoto->photo);
+        $this->get('/excursions/lieu-sans-photo')->assertOk()->assertSee('Photos du lieu à venir')->assertDontSee('0,0 / 5');
+
+        // Les crédits photos (auteur, licence, lien source) sont affichés sur les fiches avec photos.
+        $this->get('/excursions/ile-de-goree')
+            ->assertOk()
+            ->assertSee('Crédits photos')
+            ->assertSee('Issiaga0')
+            ->assertSee('CC BY-SA 4.0')
+            ->assertSee('https://commons.wikimedia.org/wiki/File:', false);
     }
 }

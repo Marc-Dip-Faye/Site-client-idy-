@@ -181,10 +181,20 @@ class ExcursionAdminController extends Controller
                 continue;
             }
 
-            $galerie[] = [
+            $entreePropre = [
                 'url' => $url,
                 'legende' => filled($legende) ? (string) $legende : null,
             ];
+
+            if (is_array($entree)) {
+                foreach (['auteur', 'licence', 'licence_url', 'source'] as $champCredit) {
+                    if (filled($entree[$champCredit] ?? null)) {
+                        $entreePropre[$champCredit] = (string) $entree[$champCredit];
+                    }
+                }
+            }
+
+            $galerie[] = $entreePropre;
         }
 
         foreach ((array) $request->file('galerie_files', []) as $fichier) {

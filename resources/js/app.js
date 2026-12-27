@@ -1111,8 +1111,86 @@ if (reservationForm) {
     const voyageursLabel = $('#voyageursLabel', reservationForm);
     const stepper = $('[data-stepper]', reservationForm);
     const dateInput = $('#date_excursion', reservationForm);
+    const dateMercrediHint = $('#dateMercrediHint', reservationForm);
     const quickDateButtons = $$('[data-quick-date]', reservationForm);
     const lieuDepart = $('#lieu_depart', reservationForm);
+
+    const nextWednesdays = (minIso, count = 3) => {
+        const base = minIso ? new Date(`${minIso}T12:00:00`) : new Date();
+        if (Number.isNaN(base.getTime())) {
+            return [];
+        }
+        while (base.getDay() !== 3) {
+            base.setDate(base.getDate() + 1);
+        }
+        const results = [];
+        for (let i = 0; i < count; i += 1) {
+            const d = new Date(base.getTime());
+            d.setDate(base.getDate() + i * 7);
+            const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const label = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+            results.push({ iso, label: label.charAt(0).toUpperCase() + label.slice(1) });
+        }
+
+        return results;
+    };
+
+    const isWednesdayIso = (iso) => {
+        if (!iso) {
+            return false;
+        }
+        const parsed = new Date(`${iso}T12:00:00`);
+
+        return !Number.isNaN(parsed.getTime()) && parsed.getDay() === 3;
+    };
+
+    const syncWednesdayConstraint = (autoFixDate = false) => {
+        const option = select?.options[select.selectedIndex];
+        const wednesdayOnly = option?.getAttribute('data-jour-unique') === '3';
+
+        if (!dateInput) {
+            return;
+        }
+
+        if (wednesdayOnly) {
+            const weds = nextWednesdays(dateInput.min, quickDateButtons.length || 3);
+            quickDateButtons.forEach((btn, idx) => {
+                const wed = weds[idx];
+                if (wed) {
+                    btn.setAttribute('data-quick-date', wed.iso);
+                    btn.textContent = wed.label;
+                }
+            });
+
+            if (autoFixDate && !isWednesdayIso(dateInput.value) && weds[0]) {
+                dateInput.value = weds[0].iso;
+            }
+
+            const validWed = isWednesdayIso(dateInput.value);
+            dateInput.setCustomValidity(validWed ? '' : 'Le marché de Ngueniène n’a lieu que le mercredi.');
+            dateInput.closest('.field')?.classList.toggle('invalid', !validWed);
+            if (dateMercrediHint) {
+                dateMercrediHint.classList.remove('hidden');
+                dateMercrediHint.textContent = validWed
+                    ? 'Le marché de Ngueniène n’a lieu que le mercredi.'
+                    : 'Attention : cette date n’est pas un mercredi. Choisissez un mercredi.';
+            }
+        } else {
+            quickDateButtons.forEach((btn) => {
+                const defDate = btn.getAttribute('data-default-date');
+                const defLabel = btn.getAttribute('data-default-label');
+                if (defDate) {
+                    btn.setAttribute('data-quick-date', defDate);
+                }
+                if (defLabel) {
+                    btn.textContent = defLabel;
+                }
+            });
+            dateInput.setCustomValidity('');
+            dateInput.closest('.field')?.classList.remove('invalid');
+            dateMercrediHint?.classList.add('hidden');
+        }
+    };
 
     const recapNom = $('#recapNom');
     const recapMeta = $('#recapMeta');
@@ -1230,7 +1308,12 @@ if (reservationForm) {
                 placeholderEl?.classList.add('hidden');
             } else {
                 imgEl.classList.add('hidden');
-                placeholderEl?.classList.remove('hidden');
+                if (placeholderEl) {
+                    placeholderEl.classList.remove('hidden');
+                    if (placeholderEl.id === 'recapPlaceholder') {
+                        placeholderEl.textContent = 'Photo du lieu à venir';
+                    }
+                }
             }
         };
 
@@ -1255,13 +1338,21 @@ if (reservationForm) {
                 return;
             }
             dateInput.value = btn.getAttribute('data-quick-date') || '';
+            syncWednesdayConstraint(false);
             updateRecap();
         });
     });
 
-    select?.addEventListener('change', updateRecap);
-    dateInput?.addEventListener('change', updateRecap);
+    select?.addEventListener('change', () => {
+        syncWednesdayConstraint(true);
+        updateRecap();
+    });
+    dateInput?.addEventListener('change', () => {
+        syncWednesdayConstraint(false);
+        updateRecap();
+    });
     lieuDepart?.addEventListener('input', updateRecap);
+    syncWednesdayConstraint(false);
     updateRecap();
 }
 

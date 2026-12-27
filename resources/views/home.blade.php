@@ -45,20 +45,20 @@
       <div class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div class="stage" style="--sd:.04s">
           <p class="eyebrow"><span class="idy-live-dot"></span>Guide local · Dakar, Sénégal</p>
-          <h1 class="display mt-1.5 text-[clamp(34px,7vw,72px)] max-w-[14ch]">Bonjour, moi c’est <span class="idy-script">Idy.</span></h1>
+          <h1 class="display mt-1.5 text-[clamp(34px,7vw,72px)] max-w-[14ch]">Bonjour, moi c’est <span class="idy-script">Idrisse.</span></h1>
           <p class="text-[14.5px] md:text-[18px] leading-relaxed text-soft mt-2.5 md:mt-3.5 max-w-[52ch]">Je vous emmène découvrir le Sénégal comme je l’aime : ses histoires, ses paysages et les belles rencontres en chemin.</p>
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 mt-4 md:mt-7">
             <a class="btn btn-clay !px-4 sm:!px-6" href="#explorer" data-scroll="explorer"><span>Les sorties</span><svg class="ic"><use href="#i-arrow"/></svg></a>
             @if ($whatsapp)
               <a class="btn btn-wa !px-4 sm:!px-6" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Bonjour Idy, je souhaite des informations sur vos excursions au Sénégal.') }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
             @else
-              <a class="btn btn-ghost !px-4 sm:!px-6" href="{{ route('contact') }}"><svg class="ic"><use href="#i-wa"/></svg><span>Parler à Idy</span></a>
+              <a class="btn btn-ghost !px-4 sm:!px-6" href="{{ route('contact') }}"><svg class="ic"><use href="#i-wa"/></svg><span>Parler à Idrisse</span></a>
             @endif
           </div>
         </div>
         <div class="idy-personal-note hidden sm:flex reveal" style="--d:100ms">
           <span class="idy-note-mark">I</span>
-          <span><b>Votre guide, Idy</b><small>Un seul interlocuteur, du premier message au retour.</small></span>
+          <span><b>Votre guide, Idrisse</b><small>Un seul interlocuteur, du premier message au retour.</small></span>
         </div>
       </div>
 

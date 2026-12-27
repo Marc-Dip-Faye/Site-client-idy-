@@ -1,4 +1,6 @@
-@php($indice = $index ?? 0)
+@php
+  $indice = $index ?? 0;
+@endphp
 <article class="xcard reveal" style="--d:{{ min($indice * 50, 250) }}ms" data-slug="{{ $excursion->slug }}">
   <a class="xcard-link" href="{{ route('excursions.show', $excursion->slug) }}" aria-label="Voir la fiche de {{ $excursion->nom }}"></a>
   <div class="xmedia img-frame {{ $excursion->photo ? '' : 'img-ready' }}">
@@ -16,6 +18,7 @@
       <svg class="scene img-fallback" aria-hidden="true"><use href="#{{ $excursion->scene_symbol }}"/></svg>
     @else
       <svg class="scene" aria-hidden="true"><use href="#{{ $excursion->scene_symbol }}"/></svg>
+      <span class="absolute bottom-3 right-3 z-[2] px-2.5 py-1 rounded-full bg-[#0C1F26]/70 backdrop-blur-sm text-mist text-[10.5px] font-medium">Photo à venir</span>
     @endif
 
     @if (filled($excursion->badge))
@@ -28,7 +31,7 @@
 
     <span class="xcattag"><i></i>{{ $excursion->categorie?->nomCourt() ?? 'Excursion' }}</span>
 
-    @if ((float) $excursion->note > 0)
+    @if ($excursion->note !== null && (float) $excursion->note > 0)
       <span class="xrate-pill" aria-label="Note {{ $excursion->note_formate }} sur 5">
         <svg class="ic st"><use href="#i-star"/></svg>{{ $excursion->note_formate }}
         @if ($excursion->avis_count > 0)<em>({{ $excursion->avis_count }})</em>@endif
