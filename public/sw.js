@@ -1,4 +1,4 @@
-const VERSION = 'baobab-pwa-v5';
+const VERSION = 'baobab-pwa-v6';
 const STATIC_CACHE = `${VERSION}-static`;
 const IMAGE_CACHE = `${VERSION}-images`;
 const PAGE_CACHE = `${VERSION}-pages`;
@@ -6,10 +6,10 @@ const MAX_IMAGES = 60;
 
 const PRECACHE_URLS = [
     '/offline.html',
-    '/manifest.webmanifest',
-    '/icon.svg',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
+    '/manifest.webmanifest?v=baobab2',
+    '/icon.svg?v=baobab2',
+    '/icons/icon-192.png?v=baobab2',
+    '/icons/icon-512.png?v=baobab2',
 ];
 
 self.addEventListener('install', (event) => {

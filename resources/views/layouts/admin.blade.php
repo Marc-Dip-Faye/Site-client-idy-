@@ -18,9 +18,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Baobab Admin">
 <title>@yield('title', 'Baobab Free Life Travel — Administration')</title>
-<link rel="manifest" href="/admin-manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/admin-apple-touch-icon.png">
+<link rel="manifest" href="/admin-manifest.webmanifest?v=baobab2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-icon-192.png?v=baobab2">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/admin-apple-touch-icon.png?v=baobab2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
