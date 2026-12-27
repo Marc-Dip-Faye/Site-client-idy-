@@ -21,6 +21,6 @@ class AvisController extends Controller
             'publie' => true,
         ]);
 
-        return back()->with('avis_ok', 'Merci '.$data['nom'].' ! Votre avis a bien été publié.');
+        return back()->with('avis_ok', __('Merci :nom ! Votre avis a bien été publié.', ['nom' => $data['nom']]));
     }
 }

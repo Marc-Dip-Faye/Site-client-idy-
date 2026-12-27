@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ReservationAdminController;
 use App\Http\Controllers\AvisController;
 use App\Http\Controllers\ExcursionController;
 use App\Http\Controllers\GalerieController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,8 @@ Route::get('/contact', [ExcursionController::class, 'contact'])->name('contact')
 Route::get('/reserver', [ReservationController::class, 'create'])->name('reservations.create');
 Route::get('/excursions/{slug}', [ExcursionController::class, 'show'])->name('excursions.show')->where('slug', '[a-z0-9\-]+');
 Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store')->middleware('throttle:reservations');
+Route::get('/langue/{locale}', [LocaleController::class, 'switch'])->name('locale.switch')->where('locale', 'auto|[a-z]{2}');
+Route::post('/langue', [LocaleController::class, 'update'])->name('locale.update');
 
 /*
 |--------------------------------------------------------------------------

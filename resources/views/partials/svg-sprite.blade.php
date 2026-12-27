@@ -103,6 +103,7 @@
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.5-4.1M8.2 13.2l7.5 4.1"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
   <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 17 5-5 3.5 3.5 2.5-2.5 4 4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.2-3.8-8.5s1.3-6.1 3.8-8.5z"/></symbol>
 
   <symbol id="f-sn" viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice"><rect width="20" height="14" fill="#FDEF42"/><rect width="6.7" height="14" fill="#00853F"/><rect x="13.3" width="6.7" height="14" fill="#E31B23"/><path d="M10 4.2l.9 2.2h2.3l-1.8 1.4.7 2.2-2.1-1.4-2.1 1.4.7-2.2-1.8-1.4h2.3z" fill="#00853F"/></symbol>
   <symbol id="f-fr" viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#002395"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></symbol>

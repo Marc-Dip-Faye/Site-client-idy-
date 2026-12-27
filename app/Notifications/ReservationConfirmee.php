@@ -32,7 +32,7 @@ class ReservationConfirmee extends Notification
         $mail = (new MailMessage)
             ->subject('Excursion confirmée : '.$nomExcursion.' ('.$reservation->reference.')')
             ->greeting('Bonjour '.$reservation->nom.',')
-            ->line('Bonne nouvelle ! Idy a confirmé votre sortie au Sénégal.')
+            ->line('Bonne nouvelle ! Idrisse (Baobab Free Life Travel) a confirmé votre sortie au Sénégal.')
             ->line('Excursion : '.$nomExcursion)
             ->line('Date : '.$date)
             ->line('Voyageurs : '.$reservation->voyageurs.' personne'.($reservation->voyageurs > 1 ? 's' : ''))
@@ -43,17 +43,17 @@ class ReservationConfirmee extends Notification
         }
 
         if (filled($this->messageGuide)) {
-            $mail->line('Message d’Idy : '.$this->messageGuide);
+            $mail->line('Message d’Idrisse : '.$this->messageGuide);
         }
 
         if ($whatsapp !== '') {
-            $mail->action('Écrire à Idy sur WhatsApp', 'https://wa.me/'.$whatsapp.'?text='.rawurlencode('Bonjour Idy, merci pour la confirmation de ma sortie ('.$reservation->reference.').'));
+            $mail->action('Écrire à Idrisse sur WhatsApp', 'https://wa.me/'.$whatsapp.'?text='.rawurlencode('Bonjour Idrisse, merci pour la confirmation de ma sortie ('.$reservation->reference.').'));
         }
 
         if (filled($agence['email'] ?? null)) {
-            $mail->replyTo((string) $agence['email'], (string) ($agence['nom'] ?? 'Idy'));
+            $mail->replyTo((string) $agence['email'], (string) ($agence['nom'] ?? 'Baobab Free Life Travel'));
         }
 
-        return $mail->salutation('À très vite au Sénégal, Idy');
+        return $mail->salutation('À très vite au Sénégal, Idrisse — Baobab Free Life Travel');
     }
 }

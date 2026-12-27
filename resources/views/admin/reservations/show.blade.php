@@ -4,9 +4,9 @@
     $waClient = preg_replace('/\D/', '', (string) $reservation->whatsapp);
     $dateFr = $reservation->date_excursion->format('d/m/Y');
     $nomExcursion = $reservation->excursion?->nom ?? 'votre excursion';
-    $msgReponse = rawurlencode('Bonjour '.$reservation->nom.', c’est Idy ! J’ai bien reçu votre demande ('.$reservation->reference.') pour '.$nomExcursion.' le '.$dateFr.' ('.$reservation->voyageurs.' pers.). ');
+    $msgReponse = rawurlencode('Bonjour '.$reservation->nom.', c’est Idrisse (Baobab Free Life Travel) ! J’ai bien reçu votre demande ('.$reservation->reference.') pour '.$nomExcursion.' le '.$dateFr.' ('.$reservation->voyageurs.' pers.). ');
     $sujetMail = rawurlencode('Votre demande de sortie : '.$nomExcursion.' ('.$reservation->reference.')');
-    $corpsMail = rawurlencode("Bonjour {$reservation->nom},\n\nMerci pour votre demande concernant {$nomExcursion} le {$dateFr} pour {$reservation->voyageurs} voyageur(s) (réf. {$reservation->reference}).\n\nBien cordialement,\nIdy — Guide au Sénégal");
+    $corpsMail = rawurlencode("Bonjour {$reservation->nom},\n\nMerci pour votre demande concernant {$nomExcursion} le {$dateFr} pour {$reservation->voyageurs} voyageur(s) (réf. {$reservation->reference}).\n\nBien cordialement,\nIdrisse — Baobab Free Life Travel");
     $libelleCanal = match ($reservation->canal_confirmation) {
         'email_whatsapp' => 'Email + WhatsApp',
         'email' => 'Email',
@@ -18,7 +18,7 @@
 @endphp
 
 @section('admin_nav', 'reservations')
-@section('title', 'Demande '.$reservation->reference.' — Espace Idy')
+@section('title', 'Demande '.$reservation->reference.' — Baobab Free Life Travel')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -76,7 +76,7 @@
   @if ($estConfirmee)
     @if (filled($reservation->message_confirmation))
       <div class="p-3.5 rounded-[14px] bg-[#EFF6F2]/70 border border-ok/20 mb-4 text-[13.5px] text-ink">
-        <small class="text-[11px] uppercase tracking-[.08em] text-ok font-semibold block mb-1">Précision ajoutée par Idy</small>
+        <small class="text-[11px] uppercase tracking-[.08em] text-ok font-semibold block mb-1">Précision ajoutée par Idrisse</small>
         <p class="whitespace-pre-line">{{ $reservation->message_confirmation }}</p>
       </div>
     @endif
@@ -121,7 +121,7 @@
     <div class="admin-wa-preview mb-4">
       <small class="text-[10.5px] uppercase tracking-[.08em] text-[#1D6B44] font-bold block mb-1">Aperçu du message WhatsApp prédéfini</small>
       <p>
-        Bonjour {{ $reservation->nom }}, c’est Idy ! Bonne nouvelle : votre sortie est <b>CONFIRMÉE</b>.<br>
+        Bonjour {{ $reservation->nom }}, c’est Idrisse (Baobab Free Life Travel) ! Bonne nouvelle : votre sortie est <b>CONFIRMÉE</b>.<br>
         Excursion : {{ $nomExcursion }} · Date : {{ $dateFr }} · {{ $reservation->voyageurs }} pers. · Réf. {{ $reservation->reference }}
       </p>
     </div>
@@ -130,7 +130,7 @@
       @csrf @method('PATCH')
       <input type="hidden" name="statut" value="confirmee">
       <div class="field !mb-0">
-        <label for="message_confirmation">Précision d’Idy à ajouter au message (facultatif)</label>
+        <label for="message_confirmation">Précision d’Idrisse à ajouter au message (facultatif)</label>
         <textarea id="message_confirmation" name="message_confirmation" class="!h-[92px]" placeholder="Ex. Rendez-vous à 8h30 devant votre hôtel à Saly. Tarif : 45 000 FCFA pour le groupe, voiture climatisée incluse.">{{ old('message_confirmation', $reservation->message_confirmation) }}</textarea>
       </div>
 
@@ -249,7 +249,7 @@
     </section>
   </div>
 
-  <!-- Colonne droite : Aperçu excursion + Note interne d'Idy -->
+  <!-- Colonne droite : Aperçu excursion + Note interne d'Idrisse -->
   <div class="space-y-5">
     @if ($reservation->photo)
       <div class="bg-white border border-line rounded-[20px] overflow-hidden shadow-[0_4px_16px_rgba(23,38,47,0.035)]">
@@ -270,7 +270,7 @@
 
     <form method="POST" action="{{ route('admin.reservations.note', $reservation) }}" class="formcard !p-5">
       @csrf @method('PATCH')
-      <p class="eyebrow">Privé · visible uniquement par Idy</p>
+      <p class="eyebrow">Privé · visible uniquement par Idrisse</p>
       <h2 class="font-serif text-[21px] mb-2">Note interne</h2>
       <div class="field">
         <textarea name="note_admin" class="!h-[110px]" placeholder="Ex. Tarif proposé : 45 000 FCFA, prise en charge confirmée à 8h30…">{{ old('note_admin', $reservation->note_admin) }}</textarea>

@@ -12,20 +12,20 @@ enum CategorieExcursion: string
     public function label(): string
     {
         return match ($this) {
-            self::Culture => 'Histoire et culture',
-            self::Nature => 'Nature et faune',
-            self::Aventure => 'Désert et aventure',
-            self::Artisanat => 'Marchés et artisanat',
+            self::Culture => __('Histoire et culture'),
+            self::Nature => __('Nature et faune'),
+            self::Aventure => __('Désert et aventure'),
+            self::Artisanat => __('Marchés et artisanat'),
         };
     }
 
     public function nomCourt(): string
     {
         return match ($this) {
-            self::Culture => 'Culture',
-            self::Nature => 'Nature',
-            self::Aventure => 'Aventure',
-            self::Artisanat => 'Artisanat',
+            self::Culture => __('Culture'),
+            self::Nature => __('Nature'),
+            self::Aventure => __('Aventure'),
+            self::Artisanat => __('Artisanat'),
         };
     }
 

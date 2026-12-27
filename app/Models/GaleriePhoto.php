@@ -119,11 +119,11 @@ class GaleriePhoto extends Model
     public static function categoriesDisponibles(): array
     {
         return [
-            'Culture' => 'Histoire & culture',
-            'Nature' => 'Nature & faune',
-            'Aventure' => 'Désert & aventure',
-            'Artisanat' => 'Marchés & artisanat',
-            'Moments' => 'Moments avec Idy',
+            'Culture' => __('Histoire & culture'),
+            'Nature' => __('Nature & faune'),
+            'Aventure' => __('Désert & aventure'),
+            'Artisanat' => __('Marchés & artisanat'),
+            'Moments' => __('Moments avec Idrisse'),
         ];
     }
 }

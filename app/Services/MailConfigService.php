@@ -89,7 +89,7 @@ final class MailConfigService
     }
 
     /**
-     * Applique dynamiquement la configuration SMTP enregistrée par Idy si elle est active et complète.
+     * Applique dynamiquement la configuration SMTP enregistrée dans l'espace admin si elle est active et complète.
      */
     public function appliquerSiConfigure(): bool
     {
@@ -103,7 +103,7 @@ final class MailConfigService
         $port = $cfg['port'] > 0 ? $cfg['port'] : 587;
         $scheme = $port === 465 ? 'smtps' : 'smtp';
         $fromAddress = $cfg['from_address'] !== '' ? $cfg['from_address'] : $cfg['username'];
-        $fromName = $cfg['from_name'] !== '' ? $cfg['from_name'] : 'Idy — Guide au Sénégal';
+        $fromName = $cfg['from_name'] !== '' ? $cfg['from_name'] : 'Baobab Free Life Travel';
 
         config([
             'mail.default' => 'smtp',

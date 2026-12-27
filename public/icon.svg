@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="120" fill="#A9553B"/>
-  <path d="M196 128h120v44h-34v168h34v44H196v-44h34V172h-34z" fill="#FBF9F5"/>
+  <text x="256" y="346" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="310" font-weight="500" fill="#FBF9F5">B</text>
 </svg>

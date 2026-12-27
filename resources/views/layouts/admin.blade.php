@@ -3,7 +3,7 @@
     $demandesAttente = \App\Models\Reservation::avecStatut(\App\Enums\StatutReservation::EnAttente)->count();
     $demandesNonLues = \App\Models\Reservation::nonLues()->count();
     $compteurBadge = $demandesNonLues > 0 ? $demandesNonLues : $demandesAttente;
-    $guideNom = auth()->user()?->name ?? 'Idy';
+    $guideNom = auth()->user()?->name ?? 'Idrisse';
     $guideInitiale = mb_strtoupper(mb_substr($guideNom, 0, 1));
 @endphp
 <!DOCTYPE html>
@@ -16,8 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Admin Idy">
-<title>@yield('title', 'Espace Idy — Administration')</title>
+<meta name="apple-mobile-web-app-title" content="Baobab Admin">
+<title>@yield('title', 'Baobab Free Life Travel — Administration')</title>
 <link rel="manifest" href="/admin-manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/admin-apple-touch-icon.png">
@@ -37,10 +37,10 @@
   <aside class="admin-sidebar hidden lg:flex flex-col">
     <div class="px-5 py-5 border-b border-white/10">
       <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
-        <span class="brand-mark !w-10 !h-10 !text-[22px] shadow-[0_6px_16px_rgba(0,0,0,0.28)]">I</span>
-        <span class="brand-lockup">
-          <span class="brand-name !text-mist !text-[21px]">Idy</span>
-          <small class="!text-white/55">Studio guide · Sénégal</small>
+        <span class="brand-mark !w-10 !h-10 !text-[22px] shadow-[0_6px_16px_rgba(0,0,0,0.28)] shrink-0">B</span>
+        <span class="brand-lockup min-w-0">
+          <span class="brand-name !text-mist !text-[16px] !whitespace-normal !leading-[1.15]">Baobab Free Life Travel</span>
+          <small class="!text-white/55">Espace Idrisse · Admin</small>
         </span>
       </a>
     </div>
@@ -108,10 +108,10 @@
     <!-- En-tête mobile admin -->
     <header class="admin-topbar lg:hidden">
       <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-        <span class="brand-mark !w-8 !h-8 !text-[18px]">I</span>
-        <span class="leading-none">
-          <span class="font-serif text-[19px] font-medium text-ink block">Espace Idy</span>
-          <small class="text-[10px] text-faint font-medium tracking-[.04em] uppercase">Administration</small>
+        <span class="brand-mark !w-8 !h-8 !text-[17px] shrink-0">B</span>
+        <span class="leading-none min-w-0">
+          <span class="font-serif text-[16px] font-medium text-ink block truncate">Baobab Free Life</span>
+          <small class="text-[9.5px] text-faint font-medium tracking-[.04em] uppercase">Admin · Idrisse</small>
         </span>
       </a>
       <div class="flex items-center gap-1.5">
@@ -221,7 +221,7 @@
 
 <div id="toastHost" class="fixed z-[400] right-3.5 left-3.5 md:left-auto md:right-[22px] flex flex-col gap-2.5 md:max-w-[380px]" aria-live="polite"></div>
 @include('partials.pwa-install', [
-    'pwaAppName' => 'Admin Idy',
+    'pwaAppName' => 'Baobab Admin',
     'pwaAppSubtitle' => 'Vos demandes, sorties et photos en 1 clic sur votre écran d’accueil',
     'pwaIsAdmin' => true,
 ])

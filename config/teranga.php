@@ -2,7 +2,7 @@
 
 return [
     'agence' => [
-        'nom' => env('AGENCE_NOM', 'Idy — Guide au Sénégal'),
+        'nom' => env('AGENCE_NOM', 'Baobab Free Life Travel'),
         'email' => env('AGENCE_EMAIL', 'iddrissaguide@gmail.com'),
         'whatsapp' => env('AGENCE_WHATSAPP', '+221 77 934 10 41'),
     ],

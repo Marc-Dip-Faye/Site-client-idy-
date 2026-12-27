@@ -22,7 +22,7 @@ class NouvelleReservation extends Notification
 
         $mail = (new MailMessage)
             ->subject('Nouvelle demande de réservation : '.$reservation->reference)
-            ->line('Idy, une nouvelle demande de réservation est arrivée.')
+            ->line('Idrisse, une nouvelle demande de réservation Baobab Free Life Travel est arrivée.')
             ->line('Excursion : '.$reservation->excursion?->nom)
             ->line('Date : '.$reservation->date_excursion->format('d/m/Y'))
             ->line('Voyageurs : '.$reservation->voyageurs)

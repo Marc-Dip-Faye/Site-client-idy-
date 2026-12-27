@@ -1,4 +1,4 @@
-const VERSION = 'idy-pwa-v3';
+const VERSION = 'baobab-pwa-v5';
 const STATIC_CACHE = `${VERSION}-static`;
 const IMAGE_CACHE = `${VERSION}-images`;
 const PAGE_CACHE = `${VERSION}-pages`;
@@ -52,6 +52,7 @@ self.addEventListener('fetch', (event) => {
     // Ne jamais mettre en cache les endpoints dynamiques ou les requêtes AJAX partielles.
     if (
         url.pathname.startsWith('/up')
+        || url.pathname.startsWith('/langue')
         || request.headers.has('X-Partial')
         || request.headers.get('X-Requested-With') === 'XMLHttpRequest'
     ) {

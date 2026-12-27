@@ -95,16 +95,18 @@ class ExcursionController extends Controller
             $meta = config('teranga.regions.'.$region['valeur'], []);
             $photo = $destination?->photo ?? ($meta['photo'] ?? null);
 
+            $accrocheBrute = $destination?->accroche ?? ($meta['accroche'] ?? null);
+
             return [
                 'valeur' => $region['valeur'],
                 'total' => $region['total'],
                 'scene' => $destination?->scene ?? ($meta['scene'] ?? 'scene-hero'),
-                'accroche' => $destination?->accroche ?? ($meta['accroche'] ?? 'Excursions au départ de '.$region['valeur']),
+                'accroche' => $accrocheBrute !== null ? __($accrocheBrute) : __('Excursions au départ de :region', ['region' => $region['valeur']]),
                 'couleur' => $destination?->couleur ?? ($meta['couleur'] ?? '#1F5C60'),
                 'photo' => Excursion::optimiserUrlPhoto($photo, 1200),
                 'photo_medium' => Excursion::optimiserUrlPhoto($photo, 640),
                 'photo_thumb' => Excursion::optimiserUrlPhoto($photo, 320),
-                'photo_alt' => $destination?->texteAlternatifPhoto() ?? ($meta['photo_alt'] ?? $region['valeur']),
+                'photo_alt' => __($destination?->texteAlternatifPhoto() ?? ($meta['photo_alt'] ?? $region['valeur'])),
             ];
         }, $regionsVisibles);
         $options['tris'] = TriExcursion::options();

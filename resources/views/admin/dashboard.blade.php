@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('admin_nav', 'dashboard')
-@section('title', 'Tableau de bord — Espace Idy')
+@section('title', 'Tableau de bord — Baobab Free Life Travel')
 
 @section('content')
 <!-- Bandeau d'accueil premium -->

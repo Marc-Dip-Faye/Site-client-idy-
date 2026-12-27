@@ -1,9 +1,9 @@
 @if ($paginator->hasPages())
-  <nav class="pager" aria-label="Pagination des excursions">
+  <nav class="pager" aria-label="{{ __('Pagination des excursions') }}">
     @if ($paginator->onFirstPage())
       <span class="disabled" aria-disabled="true"><svg class="ic w-4 h-4 rotate-90"><use href="#i-chev"/></svg></span>
     @else
-      <a href="{{ $paginator->previousPageUrl() }}" rel="prev" data-page="{{ $paginator->currentPage() - 1 }}" aria-label="Page précédente"><svg class="ic w-4 h-4 rotate-90"><use href="#i-chev"/></svg></a>
+      <a href="{{ $paginator->previousPageUrl() }}" rel="prev" data-page="{{ $paginator->currentPage() - 1 }}" aria-label="{{ __('Page précédente') }}"><svg class="ic w-4 h-4 rotate-90"><use href="#i-chev"/></svg></a>
     @endif
 
     @foreach ($elements as $element)
@@ -23,7 +23,7 @@
     @endforeach
 
     @if ($paginator->hasMorePages())
-      <a href="{{ $paginator->nextPageUrl() }}" rel="next" data-page="{{ $paginator->currentPage() + 1 }}" aria-label="Page suivante"><svg class="ic w-4 h-4 -rotate-90"><use href="#i-chev"/></svg></a>
+      <a href="{{ $paginator->nextPageUrl() }}" rel="next" data-page="{{ $paginator->currentPage() + 1 }}" aria-label="{{ __('Page suivante') }}"><svg class="ic w-4 h-4 -rotate-90"><use href="#i-chev"/></svg></a>
     @else
       <span class="disabled" aria-disabled="true"><svg class="ic w-4 h-4 -rotate-90"><use href="#i-chev"/></svg></span>
     @endif

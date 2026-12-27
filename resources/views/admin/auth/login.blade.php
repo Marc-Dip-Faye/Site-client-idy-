@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Admin Idy">
-<title>Connexion — Espace Idy</title>
+<meta name="apple-mobile-web-app-title" content="Baobab Admin">
+<title>Connexion — Baobab Free Life Travel</title>
 <link rel="manifest" href="/admin-manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/admin-apple-touch-icon.png">
@@ -28,10 +28,10 @@
   <!-- Panneau éditorial gauche (desktop) -->
   <aside class="admin-login-visual hidden lg:flex flex-col justify-between p-12 xl:p-16">
     <a href="{{ route('home') }}" class="inline-flex items-center gap-3 w-fit">
-      <span class="brand-mark !w-11 !h-11 !text-[24px] shadow-[0_8px_24px_rgba(0,0,0,0.3)]">I</span>
+      <span class="brand-mark !w-11 !h-11 !text-[24px] shadow-[0_8px_24px_rgba(0,0,0,0.3)] shrink-0">B</span>
       <span class="brand-lockup">
-        <span class="brand-name !text-mist !text-[24px]">Idy</span>
-        <small class="!text-white/60">Guide privé · Sénégal</small>
+        <span class="brand-name !text-mist !text-[20px]">Baobab Free Life Travel</span>
+        <small class="!text-white/60">Guide officiel · Idrisse</small>
       </span>
     </a>
 
@@ -63,7 +63,7 @@
       </div>
     </div>
 
-    <p class="text-[12.5px] text-white/45">© {{ date('Y') }} Idy — Guide au Sénégal · Espace privé</p>
+    <p class="text-[12.5px] text-white/45">© {{ date('Y') }} Baobab Free Life Travel · Espace privé d’Idrisse</p>
   </aside>
 
   <!-- Formulaire de connexion -->
@@ -72,10 +72,10 @@
       <div class="text-center lg:text-left mb-7">
         <div class="lg:hidden mb-5">
           <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-            <span class="brand-mark !w-11 !h-11 !text-[24px]">I</span>
+            <span class="brand-mark !w-11 !h-11 !text-[24px] shrink-0">B</span>
             <span class="brand-lockup text-left">
-              <span class="brand-name !text-[24px]">Idy</span>
-              <small>Espace guide</small>
+              <span class="brand-name !text-[18px]">Baobab Free Life Travel</span>
+              <small>Espace admin · Idrisse</small>
             </span>
           </a>
         </div>
@@ -125,7 +125,7 @@
 
 <div id="toastHost" class="fixed z-[400] right-3.5 left-3.5 md:left-auto md:right-[22px] flex flex-col gap-2.5 md:max-w-[380px]" aria-live="polite"></div>
 @include('partials.pwa-install', [
-    'pwaAppName' => 'Admin Idy',
+    'pwaAppName' => 'Baobab Admin',
     'pwaAppSubtitle' => 'Vos demandes, sorties et photos en 1 clic sur votre écran d’accueil',
     'pwaIsAdmin' => true,
 ])

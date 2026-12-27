@@ -14,10 +14,10 @@ enum TriExcursion: string
     public function label(): string
     {
         return match ($this) {
-            self::Pertinence => 'Populaires',
-            self::Nom => 'Nom (A–Z)',
-            self::Note => 'Mieux notées',
-            self::Duree => 'Durée la plus courte',
+            self::Pertinence => __('Populaires'),
+            self::Nom => __('Nom (A–Z)'),
+            self::Note => __('Mieux notées'),
+            self::Duree => __('Durée la plus courte'),
         };
     }
 

@@ -19,7 +19,7 @@ class GaleriePhotoSeeder extends Seeder
             ],
             [
                 'titre' => 'Souvenir de sortie en bord de mer',
-                'legende' => 'Idy avec un groupe de voyageuses sur la plage face aux pirogues.',
+                'legende' => 'Idrisse avec un groupe de voyageuses sur la plage face aux pirogues.',
                 'categorie' => 'Moments',
                 'lieu' => 'Sénégal',
                 'photo_url' => '/photo/galerie/idy-groupe-plage-pirogues.jpg',
@@ -74,7 +74,7 @@ class GaleriePhotoSeeder extends Seeder
                 'photo_url' => '/photo/galerie/echange-plage-littoral.jpg',
             ],
             [
-                'titre' => 'Idy, votre guide sur le terrain',
+                'titre' => 'Idrisse, votre guide officiel sur le terrain',
                 'legende' => 'Toujours le sourire pour vous faire découvrir le Sénégal.',
                 'categorie' => 'Moments',
                 'lieu' => 'Sénégal',

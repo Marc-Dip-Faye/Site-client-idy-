@@ -1,13 +1,13 @@
 @extends('layouts.admin')
 
 @section('admin_nav', 'parametres')
-@section('title', 'Paramètres & Profil — Espace Idy')
+@section('title', 'Paramètres & Profil — Baobab Free Life Travel')
 
 @section('content')
 <div class="admin-page-head">
   <div>
     <p class="eyebrow">Configuration du site</p>
-    <h1 class="display text-[clamp(28px,5vw,38px)]">Paramètres & profil d’Idy</h1>
+    <h1 class="display text-[clamp(28px,5vw,38px)]">Paramètres & profil d’Idrisse</h1>
     <p class="text-[14px] text-soft mt-1">Modifiez vos coordonnées publiques (WhatsApp, téléphone, email), votre présentation et vos accès.</p>
   </div>
   <div class="flex gap-2 lg:hidden">
@@ -162,7 +162,7 @@
         </div>
         <div class="field">
           <label for="mail_from_name">Nom d’expéditeur affiché</label>
-          <input id="mail_from_name" name="mail_from_name" type="text" value="{{ old('mail_from_name', $mailConfig['from_name']) }}" placeholder="Idy — Guide au Sénégal">
+          <input id="mail_from_name" name="mail_from_name" type="text" value="{{ old('mail_from_name', $mailConfig['from_name']) }}" placeholder="Baobab Free Life Travel">
         </div>
       </div>
 
@@ -240,7 +240,7 @@
 
   <form method="POST" action="{{ route('admin.logout') }}" class="lg:hidden">
     @csrf
-    <button type="submit" class="btn btn-ghost w-full !text-coral !border-coral/35">Se déconnecter de l’espace Idy</button>
+    <button type="submit" class="btn btn-ghost w-full !text-coral !border-coral/35">Se déconnecter de l’espace admin</button>
   </form>
 </div>
 @endsection

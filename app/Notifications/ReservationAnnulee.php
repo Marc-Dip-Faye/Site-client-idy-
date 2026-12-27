@@ -35,19 +35,19 @@ class ReservationAnnulee extends Notification
             ->line('Votre demande de sortie pour '.$nomExcursion.' le '.$date.' (réf. '.$reservation->reference.') n’a pas pu être maintenue et a été annulée.');
 
         if (filled($this->motif)) {
-            $mail->line('Précision d’Idy : '.$this->motif);
+            $mail->line('Précision d’Idrisse : '.$this->motif);
         }
 
-        $mail->line('N’hésitez pas à contacter Idy pour convenir d’une autre date ou d’une autre excursion.');
+        $mail->line('N’hésitez pas à contacter Idrisse pour convenir d’une autre date ou d’une autre excursion.');
 
         if ($whatsapp !== '') {
-            $mail->action('Contacter Idy sur WhatsApp', 'https://wa.me/'.$whatsapp);
+            $mail->action('Contacter Idrisse sur WhatsApp', 'https://wa.me/'.$whatsapp);
         }
 
         if (filled($agence['email'] ?? null)) {
-            $mail->replyTo((string) $agence['email'], (string) ($agence['nom'] ?? 'Idy'));
+            $mail->replyTo((string) $agence['email'], (string) ($agence['nom'] ?? 'Baobab Free Life Travel'));
         }
 
-        return $mail->salutation('Bien cordialement, Idy');
+        return $mail->salutation('Bien cordialement, Idrisse — Baobab Free Life Travel');
     }
 }

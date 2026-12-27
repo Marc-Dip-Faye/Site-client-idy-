@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('admin_nav', 'reservations')
-@section('title', 'Demandes de réservation — Espace Idy')
+@section('title', 'Demandes de réservation — Baobab Free Life Travel')
 
 @section('content')
 <div class="admin-page-head">
@@ -48,8 +48,8 @@
           default => null,
       };
       $msgReponse = $estConfirmee
-          ? rawurlencode('Bonjour '.$res->nom.', c’est Idy ! Bonne nouvelle : votre sortie '.($res->excursion?->nom ?? 'au Sénégal').' le '.$res->date_excursion->format('d/m/Y').' ('.$res->voyageurs.' pers., réf. '.$res->reference.') est CONFIRMÉE.'.(filled($res->message_confirmation) ? ' '.$res->message_confirmation : ''))
-          : rawurlencode('Bonjour '.$res->nom.', c’est Idy ! Merci pour votre demande ('.$res->reference.') pour '.($res->excursion?->nom ?? 'votre excursion').' le '.$res->date_excursion->format('d/m/Y').' ('.$res->voyageurs.' pers.). ');
+          ? rawurlencode('Bonjour '.$res->nom.', c’est Idrisse (Baobab Free Life Travel) ! Bonne nouvelle : votre sortie '.($res->excursion?->nom ?? 'au Sénégal').' le '.$res->date_excursion->format('d/m/Y').' ('.$res->voyageurs.' pers., réf. '.$res->reference.') est CONFIRMÉE.'.(filled($res->message_confirmation) ? ' '.$res->message_confirmation : ''))
+          : rawurlencode('Bonjour '.$res->nom.', c’est Idrisse (Baobab Free Life Travel) ! Merci pour votre demande ('.$res->reference.') pour '.($res->excursion?->nom ?? 'votre excursion').' le '.$res->date_excursion->format('d/m/Y').' ('.$res->voyageurs.' pers.). ');
       $initiales = collect(preg_split('/\s+/', trim($res->nom)) ?: [])
           ->take(2)
           ->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))

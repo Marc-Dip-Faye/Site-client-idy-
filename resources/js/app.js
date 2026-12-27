@@ -7,15 +7,16 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const scrollBehavior = reducedMotion ? 'auto' : 'smooth';
 
 const FAVORIS_KEY = 'teranga.favoris.v2';
+const I18N = window.__I18N || {};
 
-const INFO_CONTENT = {
+const INFO_CONTENT = I18N.info || {
     cgv: {
         title: 'Conditions de réservation',
-        body: '<p><b>Votre demande.</b> Après l’envoi, Idy vérifie la disponibilité et vous recontacte sous 24 h ouvrées pour confirmer le rendez-vous et le tarif.</p><p><b>Prestations et modalités.</b> Les éléments compris sont listés sur chaque fiche. Idy vous communique les modalités et éventuels frais avant toute confirmation.</p><p><b>Changement de programme.</b> En cas de météo défavorable ou d’imprévu, Idy vous contacte pour convenir ensemble d’un report ou d’une autre solution.</p>',
+        body: '<p><b>Votre demande.</b> Après l’envoi, Idrisse (Baobab Free Life Travel) vérifie la disponibilité et vous recontacte sous 24 h ouvrées pour confirmer le rendez-vous et le tarif.</p><p><b>Prestations et modalités.</b> Les éléments compris sont listés sur chaque fiche. Idrisse vous communique les modalités et éventuels frais avant toute confirmation.</p><p><b>Changement de programme.</b> En cas de météo défavorable ou d’imprévu, Idrisse vous contacte pour convenir ensemble d’un report ou d’une autre solution.</p>',
     },
     privacy: {
         title: 'Politique de confidentialité',
-        body: '<p><b>Les informations demandées.</b> Les coordonnées et détails de sortie sont utilisés uniquement pour répondre à votre demande et préparer votre excursion.</p><p><b>Pas de revente.</b> Vos informations ne sont pas utilisées à des fins publicitaires ni transmises à des tiers.</p><p><b>Une question sur vos données ?</b> Contactez Idy depuis la page Contact pour demander leur consultation ou leur suppression.</p>',
+        body: '<p><b>Les informations demandées.</b> Les coordonnées et détails de sortie sont utilisés uniquement pour répondre à votre demande et préparer votre excursion.</p><p><b>Pas de revente.</b> Vos informations ne sont pas utilisées à des fins publicitaires ni transmises à des tiers.</p><p><b>Une question sur vos données ?</b> Contactez Idrisse (Baobab Free Life Travel) depuis la page Contact pour demander leur consultation ou leur suppression.</p>',
     },
 };
 
@@ -699,7 +700,9 @@ destButtons.forEach((button) => {
             heroAccroche.textContent = accroche;
         }
         if (heroCountText) {
-            heroCountText.textContent = `${total} excursion${total > 1 ? 's' : ''}`;
+            const sing = I18N.excursion_singular || 'excursion';
+            const plur = I18N.excursion_plural || 'excursions';
+            heroCountText.textContent = total > 0 ? `${total} ${total > 1 ? plur : sing}` : (I18N.sorties_sur_mesure || 'Sorties sur mesure');
         }
         if (heroLink) {
             heroLink.setAttribute('data-region', name);
@@ -881,8 +884,8 @@ document.addEventListener('click', (event) => {
             navigator.share(shareData).catch(() => {});
         } else if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(shareData.url)
-                .then(() => showToast('Lien copié dans le presse-papiers', 'success'))
-                .catch(() => showToast('Copiez le lien depuis la barre d’adresse', 'info'));
+                .then(() => showToast(I18N.share_copied || 'Lien copié dans le presse-papiers.', 'success'))
+                .catch(() => showToast(shareData.url, 'info'));
         }
 
         return;
@@ -893,8 +896,9 @@ document.addEventListener('click', (event) => {
         event.preventDefault();
         const text = copyButton.getAttribute('data-copy') || '';
         if (text && navigator.clipboard?.writeText) {
+            const msg = (I18N.copy_ok || 'Référence copiée : :ref').replace(':ref', text);
             navigator.clipboard.writeText(text)
-                .then(() => showToast(`Référence copiée : ${text}`, 'success'))
+                .then(() => showToast(msg, 'success'))
                 .catch(() => showToast(text, 'info'));
         }
 
@@ -1051,7 +1055,7 @@ function setupContactForm(form) {
 
         const nom = nameInput?.value.trim() || '';
         const email = emailInput?.value.trim() || '';
-        const subject = subjectInput?.value || 'Message depuis le site d’Idy';
+        const subject = subjectInput?.value || I18N.contact_subject_default || 'Message depuis Baobab Free Life Travel';
         const message = messageInput?.value.trim() || '';
         const emailRequired = emailInput?.hasAttribute('data-required') ?? false;
 
@@ -1067,10 +1071,11 @@ function setupContactForm(form) {
         const whatsapp = form.dataset.whatsapp || '';
         const agenceEmail = form.dataset.email || '';
 
+        const helloTpl = I18N.contact_wa_hello || 'Bonjour Idrisse (Baobab Free Life Travel), je m’appelle :nom.';
         const lines = [
-            `Bonjour Idy, je m’appelle ${nom}.`,
-            email ? `Email : ${email}` : '',
-            subjectInput ? `Sujet : ${subject}` : '',
+            helloTpl.replace(':nom', nom),
+            email ? `${I18N.contact_email_label || 'Email'} : ${email}` : '',
+            subjectInput ? `${I18N.contact_subject_label || 'Sujet'} : ${subject}` : '',
             '',
             message,
         ].filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''));
@@ -1079,16 +1084,16 @@ function setupContactForm(form) {
 
         if (whatsapp) {
             window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
-            showToast('Votre message est prêt à être envoyé à Idy sur WhatsApp.', 'success');
+            showToast(I18N.contact_wa_toast || 'Votre message est prêt à être envoyé à Idrisse sur WhatsApp.', 'success');
         } else if (agenceEmail) {
             window.location.href = `mailto:${agenceEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            showToast('Votre messagerie s’ouvre avec le message prêt à envoyer.', 'success');
+            showToast(I18N.contact_mail_toast || 'Votre messagerie s’ouvre avec le message prêt à envoyer.', 'success');
         }
 
         if (submitBtn) {
             const originalHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<svg class="ic"><use href="#i-check"/></svg>Message prêt';
+            submitBtn.innerHTML = `<svg class="ic"><use href="#i-check"/></svg>${escapeHtml(I18N.contact_ready || 'Message prêt')}`;
             window.setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalHtml;
@@ -1219,8 +1224,10 @@ if (reservationForm) {
         const val = Math.min(max, Math.max(min, Number.parseInt(voyageurs.value || '1', 10) || min));
 
         voyageurs.value = String(val);
+        const vSing = I18N.voyageur_singular || 'voyageur';
+        const vPlur = I18N.voyageur_plural || 'voyageurs';
         if (voyageursLabel) {
-            voyageursLabel.textContent = `${val} voyageur${val > 1 ? 's' : ''}`;
+            voyageursLabel.textContent = `${val} ${val > 1 ? vPlur : vSing}`;
         }
 
         const minus = $('[data-step="-1"]', stepper);
@@ -1238,7 +1245,9 @@ if (reservationForm) {
         const hasSelection = Boolean(option && option.value !== '');
         const guests = Number.parseInt(voyageurs?.value || '1', 10) || 1;
         const formattedDate = formatDateFr(dateInput?.value || '');
-        const guestsText = `${guests} voyageur${guests > 1 ? 's' : ''}`;
+        const vSing = I18N.voyageur_singular || 'voyageur';
+        const vPlur = I18N.voyageur_plural || 'voyageurs';
+        const guestsText = `${guests} ${guests > 1 ? vPlur : vSing}`;
 
         if (recapDate) {
             recapDate.textContent = formattedDate;
@@ -1519,7 +1528,7 @@ window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     hidePwaBanner(true);
     togglePwaFooterButtons(false);
-    showToast(isAdminPwa ? 'Admin Idy est installé sur votre appareil !' : 'Idy Sénégal est installé sur votre appareil !', 'success');
+    showToast(isAdminPwa ? 'Baobab Admin est installé sur votre appareil !' : (I18N.pwa_installed || 'Baobab Free Life Travel est installé sur votre appareil !'), 'success');
 });
 
 if (!isStandalonePwa() && isIosSafari()) {
@@ -1562,7 +1571,7 @@ function prefetchInternalLink(anchor) {
     }
 
     const href = anchor.getAttribute('href');
-    if (!href || href.startsWith('#') || anchor.target === '_blank' || anchor.hasAttribute('download')) {
+    if (!href || href.startsWith('#') || anchor.target === '_blank' || anchor.hasAttribute('download') || anchor.hasAttribute('data-no-prefetch')) {
         return;
     }
 
@@ -1576,6 +1585,7 @@ function prefetchInternalLink(anchor) {
     if (
         url.origin !== window.location.origin
         || url.pathname.startsWith('/admin')
+        || url.pathname.startsWith('/langue')
         || (url.pathname === window.location.pathname && url.search === window.location.search)
         || prefetchedUrls.has(url.href)
     ) {
@@ -1600,6 +1610,37 @@ if (!document.body.hasAttribute('data-admin-poll')) {
     document.addEventListener('touchstart', onNavIntent, { passive: true });
     document.addEventListener('pointerenter', onNavIntent, { capture: true, passive: true });
 }
+
+/* ---------- Language Switcher Dropdown ---------- */
+$$('[data-lang-switcher]').forEach((switcher) => {
+    const toggle = $('[data-lang-toggle]', switcher);
+    const menu = $('[data-lang-menu]', switcher);
+    if (!toggle || !menu) {
+        return;
+    }
+
+    const setOpen = (open) => {
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setOpen(menu.classList.contains('hidden'));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!switcher.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    });
+});
 
 /* ---------- Init ---------- */
 hydrateImages(document);

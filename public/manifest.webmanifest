@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Idy — Guide au Sénégal",
-  "short_name": "Idy Sénégal",
-  "description": "Découvrez le Sénégal avec Idy, votre guide local : Gorée, Lac Rose, Saloum, Bandia, Lompoul et Saint-Louis.",
+  "name": "Baobab Free Life Travel",
+  "short_name": "Baobab Travel",
+  "description": "Découvrez le Sénégal avec Baobab Free Life Travel et Idrisse, votre guide officiel : accueils et excursions à Gorée, au Lac Rose, au Saloum, à Bandia et Saint-Louis.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

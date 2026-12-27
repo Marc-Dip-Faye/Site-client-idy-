@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('admin_nav', 'galerie')
-@section('title', 'Modifier une photo — Espace Idy')
+@section('title', 'Modifier une photo — Baobab Free Life Travel')
 
 @section('content')
 <div class="mb-5">

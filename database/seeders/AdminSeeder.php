@@ -24,7 +24,7 @@ class AdminSeeder extends Seeder
         }
 
         User::create([
-            'name' => env('ADMIN_NAME', 'Idy'),
+            'name' => env('ADMIN_NAME', 'Idrisse'),
             'email' => $email,
             'password' => Hash::make($password),
         ]);

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('admin_nav', 'avis')
-@section('title', 'Avis du public — Espace Idy')
+@section('title', 'Avis du public — Baobab Free Life Travel')
 
 @section('content')
 <div class="admin-page-head">

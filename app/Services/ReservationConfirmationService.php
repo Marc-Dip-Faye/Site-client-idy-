@@ -187,7 +187,7 @@ final class ReservationConfirmationService
         $date = $reservation->date_excursion->format('d/m/Y');
 
         $lignes = array_filter([
-            'Bonjour '.$reservation->nom.', c’est Idy !',
+            'Bonjour '.$reservation->nom.', c’est Idrisse (Baobab Free Life Travel) !',
             'Bonne nouvelle : votre sortie est CONFIRMÉE.',
             'Excursion : '.$nomExcursion,
             'Date : '.$date,
@@ -207,7 +207,7 @@ final class ReservationConfirmationService
         $date = $reservation->date_excursion->format('d/m/Y');
 
         $lignes = array_filter([
-            'Bonjour '.$reservation->nom.', c’est Idy.',
+            'Bonjour '.$reservation->nom.', c’est Idrisse (Baobab Free Life Travel).',
             'Concernant votre demande ('.$reservation->reference.') pour '.$nomExcursion.' le '.$date.', je ne pourrai malheureusement pas la maintenir à cette date.',
             filled($motif) ? $motif : null,
             'Souhaitez-vous que l’on regarde une autre date ensemble ?',

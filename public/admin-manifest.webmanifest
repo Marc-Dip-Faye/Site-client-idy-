@@ -1,8 +1,8 @@
 {
   "id": "/admin",
-  "name": "Espace Idy — Administration",
-  "short_name": "Admin Idy",
-  "description": "Espace guide privé d’Idy : gérez vos demandes WhatsApp, excursions, lieux, galerie photos et avis depuis votre téléphone.",
+  "name": "Baobab Free Life Travel — Admin",
+  "short_name": "Baobab Admin",
+  "description": "Espace privé d’Idrisse (Baobab Free Life Travel) : gérez vos demandes WhatsApp, excursions, lieux, galerie photos et avis depuis votre téléphone.",
   "start_url": "/admin?source=pwa",
   "scope": "/admin",
   "display": "standalone",

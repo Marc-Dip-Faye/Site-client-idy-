@@ -20,17 +20,17 @@ final class WhatsAppReservationRequestLink implements ReservationRequestLinkGene
         $excursion = $reservation->excursion;
         $date = $reservation->date_excursion->format('d/m/Y');
         $message = implode("\n", array_filter([
-            'Bonjour Idy, je souhaite faire une demande de réservation.',
-            'Excursion : '.$excursion?->nom,
-            'Date souhaitée : '.$date,
-            'Voyageurs : '.$reservation->voyageurs,
-            filled($reservation->lieu_depart) ? 'Lieu de prise en charge souhaité : '.$reservation->lieu_depart : null,
-            'Nom : '.$reservation->nom,
+            __('Bonjour Idrisse (Baobab Free Life Travel), je souhaite faire une demande de réservation.'),
+            __('Excursion').' : '.__((string) $excursion?->nom),
+            __('Date souhaitée').' : '.$date,
+            __('Voyageurs').' : '.$reservation->voyageurs,
+            filled($reservation->lieu_depart) ? __('Lieu de prise en charge souhaité').' : '.$reservation->lieu_depart : null,
+            __('Nom complet').' : '.$reservation->nom,
             'WhatsApp : '.$reservation->whatsapp,
-            $reservation->email ? 'Email : '.$reservation->email : null,
-            filled($reservation->message) ? 'Message : '.$reservation->message : null,
-            'Référence : '.$reservation->reference,
-            'Merci de me confirmer la disponibilité et les modalités.',
+            $reservation->email ? __('Email').' : '.$reservation->email : null,
+            filled($reservation->message) ? __('Message').' : '.$reservation->message : null,
+            __('Référence').' : '.$reservation->reference,
+            __('Merci de me confirmer la disponibilité et les modalités.'),
         ]));
 
         return 'https://wa.me/'.$numero.'?text='.rawurlencode($message);

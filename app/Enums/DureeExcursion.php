@@ -11,9 +11,9 @@ enum DureeExcursion: string
     public function label(): string
     {
         return match ($this) {
-            self::DemiJournee => 'Demi-journée',
-            self::Journee => 'Journée',
-            self::PlusieursJours => 'Plusieurs jours',
+            self::DemiJournee => __('Demi-journée'),
+            self::Journee => __('Journée'),
+            self::PlusieursJours => __('Plusieurs jours'),
         };
     }
 

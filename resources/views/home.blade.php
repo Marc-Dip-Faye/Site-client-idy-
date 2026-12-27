@@ -12,22 +12,26 @@
     $hero = $regions[0] ?? [
         'valeur' => 'Sénégal',
         'total' => $options['total'],
-        'accroche' => 'Excursions sur mesure avec Idy, du littoral au désert',
+        'accroche' => __('Excursions sur mesure avec Idrisse, du littoral au désert'),
         'scene' => 'scene-hero',
         'photo' => \App\Models\Excursion::optimiserUrlPhoto(config('teranga.regions.Dakar.photo'), 1200),
         'photo_medium' => \App\Models\Excursion::optimiserUrlPhoto(config('teranga.regions.Dakar.photo'), 640),
-        'photo_alt' => 'Littoral sénégalais',
+        'photo_alt' => __('Littoral sénégalais'),
     ];
     $galerieLightbox = ($galerie ?? collect())->map(fn (\App\Models\GaleriePhoto $p): array => [
         'url' => $p->photoPourLargeur(1440) ?? $p->photo,
-        'alt' => $p->texteAlternatif(),
-        'legende' => trim(implode(' · ', array_filter([$p->titre, $p->lieu, $p->legende]))),
+        'alt' => __($p->texteAlternatif()),
+        'legende' => trim(implode(' · ', array_filter([
+            filled($p->titre) ? __($p->titre) : null,
+            filled($p->lieu) ? __($p->lieu) : null,
+            filled($p->legende) ? __($p->legende) : null,
+        ]))),
     ])->values()->all();
 @endphp
 
 @section('page', 'home')
-@section('title', 'Idy — Guide local au Sénégal | Excursions à votre rythme')
-@section('description', 'Bonjour, moi c’est Idy. Je vous accompagne à la découverte de Gorée, du Lac Rose, du Saloum et des plus beaux coins du Sénégal.')
+@section('title', __('Baobab Free Life Travel — Excursions au Sénégal avec Idrisse'))
+@section('description', __('Bienvenue chez Baobab Free Life Travel. Idrisse, votre guide officiel, gère vos accueils et vous accompagne à la découverte de Gorée, du Lac Rose, du Saloum et du Sénégal.'))
 
 @if (! empty($hero['photo']))
   @push('head')
@@ -44,21 +48,21 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12 pt-3 md:pt-8">
       <div class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div class="stage" style="--sd:.04s">
-          <p class="eyebrow"><span class="idy-live-dot"></span>Guide local · Dakar, Sénégal</p>
-          <h1 class="display mt-1.5 text-[clamp(34px,7vw,72px)] max-w-[14ch]">Bonjour, moi c’est <span class="idy-script">Idrisse.</span></h1>
-          <p class="text-[14.5px] md:text-[18px] leading-relaxed text-soft mt-2.5 md:mt-3.5 max-w-[52ch]">Je vous emmène découvrir le Sénégal comme je l’aime : ses histoires, ses paysages et les belles rencontres en chemin.</p>
+          <p class="eyebrow"><span class="idy-live-dot"></span>Baobab Free Life Travel · {{ __('Dakar, Sénégal') }}</p>
+          <h1 class="display mt-1.5 text-[clamp(34px,7vw,72px)] max-w-[14ch]">{{ __('Bonjour, moi c’est') }} <span class="idy-script">Idrisse.</span></h1>
+          <p class="text-[14.5px] md:text-[18px] leading-relaxed text-soft mt-2.5 md:mt-3.5 max-w-[54ch]">{!! __('Avec <strong class="font-semibold text-ink">Baobab Free Life Travel</strong>, je vous accueille et vous emmène découvrir le Sénégal comme je l’aime : ses histoires, ses paysages et les belles rencontres en chemin.') !!}</p>
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 mt-4 md:mt-7">
-            <a class="btn btn-clay !px-4 sm:!px-6" href="#explorer" data-scroll="explorer"><span>Les sorties</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-clay !px-4 sm:!px-6" href="#explorer" data-scroll="explorer"><span>{{ __('Les sorties') }}</span><svg class="ic"><use href="#i-arrow"/></svg></a>
             @if ($whatsapp)
-              <a class="btn btn-wa !px-4 sm:!px-6" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Bonjour Idy, je souhaite des informations sur vos excursions au Sénégal.') }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+              <a class="btn btn-wa !px-4 sm:!px-6" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode(__('Bonjour Idrisse (Baobab Free Life Travel), je souhaite des informations sur vos excursions au Sénégal.')) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
             @else
-              <a class="btn btn-ghost !px-4 sm:!px-6" href="{{ route('contact') }}"><svg class="ic"><use href="#i-wa"/></svg><span>Parler à Idrisse</span></a>
+              <a class="btn btn-ghost !px-4 sm:!px-6" href="{{ route('contact') }}"><svg class="ic"><use href="#i-wa"/></svg><span>{{ __('Parler à Idrisse') }}</span></a>
             @endif
           </div>
         </div>
         <div class="idy-personal-note hidden sm:flex reveal" style="--d:100ms">
           <span class="idy-note-mark">I</span>
-          <span><b>Votre guide, Idrisse</b><small>Un seul interlocuteur, du premier message au retour.</small></span>
+          <span><b>{{ __('Idrisse · Guide officiel') }}</b><small>{{ __('Accueils & excursions — un seul interlocuteur, du premier message au retour.') }}</small></span>
         </div>
       </div>
 
@@ -79,7 +83,7 @@
           <svg class="scene img-fallback" aria-hidden="true"><use id="heroFallbackUse" href="#{{ $hero['scene'] ?? 'scene-goree' }}"/></svg>
           <span class="hero-badge-top" id="heroBadge">
             <svg class="ic !w-3.5 !h-3.5"><use href="#i-pin"/></svg>
-            <span id="heroCountText">{{ $hero['total'] > 0 ? $hero['total'].' excursion'.($hero['total'] > 1 ? 's' : '') : 'Sorties sur mesure' }}</span>
+            <span id="heroCountText">{{ $hero['total'] > 0 ? $hero['total'].' '.($hero['total'] > 1 ? __('excursions') : __('excursion')) : __('Sorties sur mesure') }}</span>
           </span>
           <figcaption class="hero-caption">
             <div>
@@ -87,17 +91,17 @@
               <p id="heroAccroche">{{ $hero['accroche'] }}</p>
             </div>
             @if ($aDesRegions)
-              <a class="btn btn-white btn-s" id="heroLink" href="{{ route('excursions.index', ['region' => $hero['valeur']]) }}" data-region="{{ $hero['valeur'] }}">Voir les sorties <svg class="ic"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-white btn-s" id="heroLink" href="{{ route('excursions.index', ['region' => $hero['valeur']]) }}" data-region="{{ $hero['valeur'] }}">{{ __('Voir les sorties') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
             @else
-              <a class="btn btn-white btn-s" href="{{ route('contact') }}">Contacter Idy <svg class="ic"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-white btn-s" href="{{ route('contact') }}">{{ __('Contacter Idrisse') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
             @endif
           </figcaption>
         </figure>
 
-        <!-- Rail compact de pills destinations sur mobile (sans dupliquer la grande photo) -->
+        <!-- Rail compact de pills destinations sur mobile -->
         @if (count($regions) > 0)
           <div class="lg:hidden min-w-0" id="destinationsMobile">
-            <div class="snap-rail -mx-4 px-4" role="list" aria-label="Choisir une région">
+            <div class="snap-rail -mx-4 px-4" role="list" aria-label="{{ __('Choisir une région') }}">
               @foreach ($regions as $indexRegion => $region)
                 <button type="button"
                   role="listitem"
@@ -127,7 +131,7 @@
         @if ($aDesRegions)
           <div class="hidden lg:flex lg:flex-col lg:justify-between lg:pl-1" id="destinations">
             <div>
-              <p class="eyebrow">Choisir une région</p>
+              <p class="eyebrow">{{ __('Choisir une région') }}</p>
               <ul class="dest-list" id="destList">
                 @foreach ($regions as $indexRegion => $region)
                   <li>
@@ -157,7 +161,7 @@
                 @endforeach
               </ul>
             </div>
-            <p class="text-[12px] leading-relaxed text-faint mt-3">Touchez une destination pour apercevoir ses paysages et filtrer les sorties.</p>
+            <p class="text-[12px] leading-relaxed text-faint mt-3">{{ __('Touchez une destination pour apercevoir ses paysages et filtrer les sorties.') }}</p>
           </div>
         @endif
       </div>
@@ -169,31 +173,31 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Catalogue</p>
-          <h2 class="sec-title">Où est-ce qu’on part ?</h2>
-          <p class="sec-sub">Choisissez une idée de sortie ou filtrez selon votre envie du moment.</p>
+          <p class="eyebrow">{{ __('Catalogue') }}</p>
+          <h2 class="sec-title">{{ __('Où est-ce qu’on part ?') }}</h2>
+          <p class="sec-sub">{{ __('Choisissez une idée de sortie ou filtrez selon votre envie du moment.') }}</p>
         </div>
-        <a class="linkmore" href="{{ route('excursions.index') }}">Tout explorer <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="linkmore" href="{{ route('excursions.index') }}">{{ __('Tout explorer') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
 
       <form class="reveal" id="filtresForm" method="GET" action="{{ route('home') }}" role="search">
         <div class="grid gap-2.5 md:grid-cols-[minmax(0,1fr)_200px_210px] items-center">
-          <label class="searchbox" aria-label="Rechercher une excursion">
+          <label class="searchbox" aria-label="{{ __('Rechercher une excursion') }}">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="search" id="searchInput" name="q" value="{{ $filtres->q }}" placeholder="Gorée, safari, désert, Dakar…" autocomplete="off">
-            <button type="button" id="searchClear" class="search-clear {{ filled($filtres->q) ? '' : 'hidden' }}" aria-label="Effacer la recherche"><svg class="ic"><use href="#i-x"/></svg></button>
+            <input type="search" id="searchInput" name="q" value="{{ $filtres->q }}" placeholder="{{ __('Gorée, safari, désert, Dakar…') }}" autocomplete="off">
+            <button type="button" id="searchClear" class="search-clear {{ filled($filtres->q) ? '' : 'hidden' }}" aria-label="{{ __('Effacer la recherche') }}"><svg class="ic"><use href="#i-x"/></svg></button>
           </label>
           <div class="grid grid-cols-2 md:contents gap-2.5">
             <div class="sortbox">
-              <select id="dureeSelect" name="duree" aria-label="Filtrer par durée">
-                <option value="">Toutes durées</option>
+              <select id="dureeSelect" name="duree" aria-label="{{ __('Filtrer par durée') }}">
+                <option value="">{{ __('Toutes durées') }}</option>
                 @foreach ($options['durees'] as $duree)
                   <option value="{{ $duree['valeur'] }}" @selected($filtres->duree?->value === $duree['valeur'])>{{ $duree['libelle'] }}</option>
                 @endforeach
               </select>
             </div>
             <div class="sortbox">
-              <select id="sortSelect" name="tri" aria-label="Trier les excursions">
+              <select id="sortSelect" name="tri" aria-label="{{ __('Trier les excursions') }}">
                 @foreach ($options['tris'] as $valeurTri => $libelleTri)
                   <option value="{{ $valeurTri }}" @selected($filtres->tri->value === $valeurTri)>{{ $libelleTri }}</option>
                 @endforeach
@@ -203,16 +207,16 @@
         </div>
 
         <noscript>
-          <div class="mt-3"><button class="btn btn-p btn-s" type="submit">Filtrer les sorties</button></div>
+          <div class="mt-3"><button class="btn btn-p btn-s" type="submit">{{ __('Filtrer les sorties') }}</button></div>
         </noscript>
 
         <div class="chiprow flex flex-nowrap overflow-x-auto items-center gap-2 mt-3 -mx-4 px-4 pb-1 md:flex-wrap md:overflow-visible md:mx-0 md:px-0" id="chipRow">
-          <a class="chip {{ $filtres->aDesFiltres() ? '' : 'active' }}" href="{{ route('home') }}#explorer" data-categorie="">Toutes</a>
+          <a class="chip {{ $filtres->aDesFiltres() ? '' : 'active' }}" href="{{ route('home') }}#explorer" data-categorie="">{{ __('Toutes') }}</a>
           @foreach ($options['categories'] as $categorie)
             <a class="chip {{ $filtres->categorie?->value === $categorie['valeur'] ? 'active' : '' }}" href="{{ route('home', ['categorie' => $categorie['valeur']]) }}#explorer" data-categorie="{{ $categorie['valeur'] }}">{{ $categorie['nom_court'] }}</a>
           @endforeach
           <span class="w-px h-5 bg-line2 shrink-0 mx-1 hidden md:block" aria-hidden="true"></span>
-          <button class="chip chip-fav {{ $filtres->favoris !== null ? 'active' : '' }}" data-favoris="1" type="button"><svg class="ic"><use href="#i-heart"/></svg>Favoris <span id="favCount">0</span></button>
+          <button class="chip chip-fav {{ $filtres->favoris !== null ? 'active' : '' }}" data-favoris="1" type="button"><svg class="ic"><use href="#i-heart"/></svg>{{ __('Favoris') }} <span id="favCount">0</span></button>
         </div>
 
         <input type="hidden" id="filtreCategorie" name="categorie" value="{{ $filtres->categorie?->value }}">
@@ -230,33 +234,33 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Simple et direct</p>
-          <h2 class="sec-title">Une sortie fluide, du début à la fin</h2>
-          <p class="sec-sub">Aucun paiement en ligne imposé : vous échangez d’abord directement avec Idy.</p>
+          <p class="eyebrow">{{ __('Simple et direct') }}</p>
+          <h2 class="sec-title">{{ __('Une sortie fluide, du début à la fin') }}</h2>
+          <p class="sec-sub">{{ __('Aucun paiement en ligne imposé : vous échangez d’abord directement avec Idrisse.') }}</p>
         </div>
-        <a class="linkmore" href="{{ route('organisation') }}">Rencontrer Idy <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="linkmore" href="{{ route('organisation') }}">{{ __('Rencontrer Idrisse') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
 
       <div class="grid gap-3.5 md:grid-cols-3">
         <article class="step-card reveal" style="--d:0ms">
           <span class="step-num">1</span>
-          <h3>Choisissez votre sortie</h3>
-          <p>Parcourez les lieux qui vous inspirent et gardez vos préférés dans vos favoris.</p>
+          <h3>{{ __('Choisissez votre sortie') }}</h3>
+          <p>{{ __('Parcourez les lieux qui vous inspirent et gardez vos préférés dans vos favoris.') }}</p>
         </article>
         <article class="step-card reveal" style="--d:70ms">
           <span class="step-num">2</span>
-          <h3>Échangez avec Idy</h3>
-          <p>Envoyez votre date et le nombre de voyageurs : Idy confirme la disponibilité et le tarif sous 24 h.</p>
+          <h3>{{ __('Échangez avec Idrisse') }}</h3>
+          <p>{{ __('Envoyez votre date et le nombre de voyageurs : Idrisse confirme la disponibilité et le tarif sous 24 h.') }}</p>
         </article>
         <article class="step-card reveal" style="--d:140ms">
           <span class="step-num">3</span>
-          <h3>Profitez à votre rythme</h3>
-          <p>Rendez-vous sur place en petit groupe ou en format privé, guidé par un passionné du Sénégal.</p>
+          <h3>{{ __('Profitez à votre rythme') }}</h3>
+          <p>{{ __('Rendez-vous sur place en petit groupe ou en format privé, guidé par un passionné du Sénégal.') }}</p>
         </article>
       </div>
 
       <div class="reveal flex items-center gap-2 flex-wrap mt-6 text-[11.5px] text-faint">
-        <span class="mr-1 font-medium">Paiements acceptés sur confirmation :</span>
+        <span class="mr-1 font-medium">{{ __('Paiements acceptés sur confirmation :') }}</span>
         @foreach ($agence['paiements'] ?? ['Wave', 'Orange Money', 'Free Money', 'Visa', 'Mastercard'] as $paiement)
           <span class="paypill">{{ $paiement }}</span>
         @endforeach
@@ -270,11 +274,11 @@
       <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
         <div class="sec-head reveal">
           <div>
-            <p class="eyebrow">Galerie · {{ $totalGalerie ?? $galerie->count() }} photos</p>
-            <h2 class="sec-title">Les activités d’Idy en images</h2>
-            <p class="sec-sub">Quelques instants pris au fil des sorties : pirogues, dunes, marchés et rencontres.</p>
+            <p class="eyebrow">{{ __('Galerie') }} · {{ $totalGalerie ?? $galerie->count() }} {{ __('photos') }}</p>
+            <h2 class="sec-title">{{ __('Nos activités en images') }}</h2>
+            <p class="sec-sub">{{ __('Quelques instants pris au fil des sorties : pirogues, dunes, marchés et rencontres.') }}</p>
           </div>
-          <a class="linkmore" href="{{ route('galerie') }}">Voir toute la galerie <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="linkmore" href="{{ route('galerie') }}">{{ __('Voir toute la galerie') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
 
         <div class="galerie-masonry-home reveal">
@@ -291,7 +295,7 @@
               <img
                 data-img
                 src="{{ $photo->photoPourLargeur(960) }}"
-                alt="{{ $photo->texteAlternatif() }}"
+                alt="{{ __($photo->texteAlternatif()) }}"
                 width="{{ $w }}"
                 height="{{ $h }}"
                 loading="lazy"
@@ -299,16 +303,16 @@
               <span class="galerie-zoom" aria-hidden="true"><svg class="ic !w-3.5 !h-3.5"><use href="#i-search"/></svg></span>
               <figcaption class="galerie-caption">
                 @if ($photo->lieu)
-                  <span class="galerie-lieu"><svg class="ic !w-3 !h-3"><use href="#i-pin"/></svg>{{ $photo->lieu }}</span>
+                  <span class="galerie-lieu"><svg class="ic !w-3 !h-3"><use href="#i-pin"/></svg>{{ __($photo->lieu) }}</span>
                 @endif
-                <b>{{ $photo->titre }}</b>
+                <b>{{ __($photo->titre) }}</b>
               </figcaption>
             </figure>
           @endforeach
         </div>
 
         <div class="mt-5 text-center sm:hidden">
-          <a href="{{ route('galerie') }}" class="btn btn-ghost btn-s w-full"><svg class="ic"><use href="#i-photo"/></svg>Voir toute la galerie ({{ $totalGalerie ?? $galerie->count() }})</a>
+          <a href="{{ route('galerie') }}" class="btn btn-ghost btn-s w-full"><svg class="ic"><use href="#i-photo"/></svg>{{ __('Voir toute la galerie') }} ({{ $totalGalerie ?? $galerie->count() }})</a>
         </div>
       </div>
     </section>
@@ -319,31 +323,31 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Retours voyageurs</p>
-          <h2 class="sec-title">Ils sont partis avec Idy</h2>
-          <p class="sec-sub">Des journées vécues sur place, racontées par nos voyageurs.</p>
+          <p class="eyebrow">{{ __('Retours voyageurs') }}</p>
+          <h2 class="sec-title">{{ __('Ils ont voyagé avec Idrisse') }}</h2>
+          <p class="sec-sub">{{ __('Des journées vécues sur place, racontées par nos voyageurs.') }}</p>
         </div>
-        <a class="linkmore" href="{{ route('avis') }}">Tous les avis <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="linkmore" href="{{ route('avis') }}">{{ __('Tous les avis') }} <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8 items-start">
         <div class="rate-card reveal min-w-0">
           <div class="flex items-end justify-between gap-4">
             <div>
               <div class="rate-big">{{ number_format($noteMoyenne, 1, ',', ' ') }}</div>
-              <div class="stars" aria-label="{{ number_format($noteMoyenne, 1, ',', ' ') }} étoiles sur 5">
+              <div class="stars" aria-label="{{ __(':note étoiles sur 5', ['note' => number_format($noteMoyenne, 1, ',', ' ')]) }}">
                 @for ($i = 0; $i < 5; $i++)
                   <svg class="ic st {{ $i >= $etoilesPleines ? 'off' : '' }}"><use href="#i-star"/></svg>
                 @endfor
               </div>
             </div>
-            <p class="!mb-1 text-right">{{ number_format($statistiques['avis'], 0, ',', ' ') }} avis cumulés</p>
+            <p class="!mb-1 text-right">{{ __(':count avis cumulés', ['count' => number_format($statistiques['avis'], 0, ',', ' ')]) }}</p>
           </div>
           <div class="mt-4">
             @foreach ($statistiques['categories'] as $categorieNote)
               <div class="bar"><span>{{ $categorieNote['nom_court'] }}</span><span class="track"><i style="--w:{{ $categorieNote['largeur'] }}%"></i></span><span class="num">{{ number_format($categorieNote['note'], 1, ',', ' ') }}</span></div>
             @endforeach
           </div>
-          <a class="btn btn-ghost btn-s w-full mt-5" href="{{ route('avis') }}#laisser-avis"><svg class="ic"><use href="#i-star"/></svg>Laisser une note</a>
+          <a class="btn btn-ghost btn-s w-full mt-5" href="{{ route('avis') }}#laisser-avis"><svg class="ic"><use href="#i-star"/></svg>{{ __('Laisser une note') }}</a>
         </div>
 
         <div class="reveal min-w-0">
@@ -353,14 +357,14 @@
                 <header>
                   <span class="ravatar" style="background:{{ $retour['couleur'] ?? '#1F5C60' }}">{{ collect(explode(' ', $retour['nom']))->map(fn (string $mot): string => mb_substr($mot, 0, 1))->take(2)->implode('') }}</span>
                   <span><b>{{ $retour['nom'] }}</b><small>{{ $retour['ville'] }}</small></span>
-                  <span class="stars" aria-label="{{ $retour['note'] }} sur 5">
+                  <span class="stars" aria-label="{{ __(':note sur 5', ['note' => $retour['note']]) }}">
                     @for ($i = 0; $i < 5; $i++)
                       <svg class="ic st {{ $i >= $retour['note'] ? 'off' : '' }}"><use href="#i-star"/></svg>
                     @endfor
                   </span>
                 </header>
                 <p>« {{ $retour['texte'] }} »</p>
-                <span class="rtag">{{ $retour['lieu'] }}</span>
+                <span class="rtag">{{ __($retour['lieu']) }}</span>
               </article>
             @endforeach
           </div>
@@ -374,15 +378,15 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
       <div class="cta-band reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
-          <h2>On prépare votre sortie ?</h2>
-          <p>Dites à Idy quand vous souhaitez partir et ce qui vous ferait plaisir. Il vous répond personnellement sous 24 h ouvrées.</p>
+          <h2>{{ __('On prépare votre sortie ?') }}</h2>
+          <p>{{ __('Dites à Idrisse quand vous souhaitez partir et ce qui vous ferait plaisir. Il vous répond personnellement sous 24 h ouvrées.') }}</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-          <a class="btn btn-white" id="ctaBookBtn" href="{{ route('reservations.create') }}"><svg class="ic"><use href="#i-send"/></svg>Faire une demande</a>
+          <a class="btn btn-white" id="ctaBookBtn" href="{{ route('reservations.create') }}"><svg class="ic"><use href="#i-send"/></svg>{{ __('Faire une demande') }}</a>
           @if ($whatsapp)
-            <a class="btn" style="border:1px solid rgba(251,249,245,.34);color:#FBF9F5" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Bonjour Idy, je souhaite préparer une excursion au Sénégal.') }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Contacter via WhatsApp</a>
+            <a class="btn" style="border:1px solid rgba(251,249,245,.34);color:#FBF9F5" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode(__('Bonjour Idrisse (Baobab Free Life Travel), je souhaite préparer une excursion au Sénégal.')) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>{{ __('Contacter via WhatsApp') }}</a>
           @else
-            <a class="btn" style="border:1px solid rgba(251,249,245,.34);color:#FBF9F5" href="{{ route('contact') }}">Poser une question</a>
+            <a class="btn" style="border:1px solid rgba(251,249,245,.34);color:#FBF9F5" href="{{ route('contact') }}">{{ __('Poser une question') }}</a>
           @endif
         </div>
       </div>
@@ -394,43 +398,49 @@
     <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14 items-start">
         <div class="reveal">
-          <p class="eyebrow">Contact direct</p>
-          <h2 class="sec-title">Un mot à Idy ?</h2>
-          <p class="sec-sub">Une question, une envie de sortie ou un programme sur mesure ? Écrivez directement à votre guide.</p>
+          <p class="eyebrow">{{ __('Contact direct') }}</p>
+          <h2 class="sec-title">{{ __('Un mot à Idrisse ?') }}</h2>
+          <p class="sec-sub">{{ __('Une question, une envie de sortie ou un programme sur mesure ? Écrivez directement à votre guide officiel.') }}</p>
           <div class="flex flex-col gap-3 mt-6">
             @if ($whatsapp)
-              <a class="citem citem-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode('Bonjour Idy, je souhaite des informations sur vos excursions au Sénégal.') }}" target="_blank" rel="noopener"><span class="tile"><svg class="ic"><use href="#i-wa"/></svg></span><span><small>Contacter via WhatsApp</small><b>{{ $agence['whatsapp'] }}</b></span></a>
+              <a class="citem citem-wa" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode(__('Bonjour Idrisse (Baobab Free Life Travel), je souhaite des informations sur vos excursions au Sénégal.')) }}" target="_blank" rel="noopener"><span class="tile"><svg class="ic"><use href="#i-wa"/></svg></span><span><small>{{ __('Contacter via WhatsApp') }}</small><b>{{ $agence['whatsapp'] }}</b></span></a>
             @endif
             @if ($telephone)
-              <a class="citem" href="tel:+{{ $telephone }}"><span class="tile"><svg class="ic"><use href="#i-phone"/></svg></span><span><small>Téléphone</small><b>{{ $telephoneAffiche }}</b></span></a>
+              <a class="citem" href="tel:+{{ $telephone }}"><span class="tile"><svg class="ic"><use href="#i-phone"/></svg></span><span><small>{{ __('Téléphone') }}</small><b>{{ $telephoneAffiche }}</b></span></a>
             @endif
             @if (filled($emailAgence))
-              <a class="citem" href="mailto:{{ $emailAgence }}"><span class="tile"><svg class="ic"><use href="#i-mail"/></svg></span><span><small>Email</small><b>{{ $emailAgence }}</b></span></a>
+              <a class="citem" href="mailto:{{ $emailAgence }}"><span class="tile"><svg class="ic"><use href="#i-mail"/></svg></span><span><small>{{ __('Email') }}</small><b>{{ $emailAgence }}</b></span></a>
             @endif
-            <div class="citem"><span class="tile"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Horaires</small><b>{{ $agence['horaires'] ?? 'Lundi – samedi, 8h30 à 19h00 (GMT)' }}</b></span></div>
+            <div class="citem"><span class="tile"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>{{ __('Horaires') }}</small><b>{{ $agence['horaires'] ?? __('Lundi – samedi, 8h30 à 19h00 (GMT)') }}</b></span></div>
           </div>
         </div>
 
         @if ($whatsapp || filled($emailAgence))
           <form class="formcard reveal" id="contactForm" data-whatsapp="{{ $whatsapp }}" data-email="{{ $emailAgence ?? '' }}" style="--d:80ms" novalidate>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-              <div class="field" id="fName"><label for="cName">Nom complet</label><input id="cName" data-contact-name type="text" placeholder="Awa Diop" autocomplete="name"><small class="err">Indiquez votre nom.</small></div>
-              <div class="field" id="fEmail"><label for="cEmail">Email</label><input id="cEmail" data-contact-email data-required type="email" placeholder="vous@exemple.com" autocomplete="email"><small class="err">Adresse email invalide.</small></div>
+              <div class="field" id="fName"><label for="cName">{{ __('Nom complet') }}</label><input id="cName" data-contact-name type="text" placeholder="Awa Diop" autocomplete="name"><small class="err">{{ __('Indiquez votre nom.') }}</small></div>
+              <div class="field" id="fEmail"><label for="cEmail">{{ __('Email') }}</label><input id="cEmail" data-contact-email data-required type="email" placeholder="{{ __('vous@exemple.com') }}" autocomplete="email"><small class="err">{{ __('Adresse email invalide.') }}</small></div>
             </div>
-            <div class="field"><label for="cSubject">Sujet</label>
-              <select id="cSubject" data-contact-subject><option>Réservation d’une excursion</option><option>Excursion privée ou sur mesure</option><option>Groupe ou entreprise</option><option>Partenariat</option><option>Autre question</option></select>
+            <div class="field"><label for="cSubject">{{ __('Sujet') }}</label>
+              <select id="cSubject" data-contact-subject>
+                <option>{{ __('Réservation d’une excursion') }}</option>
+                <option>{{ __('Excursion privée ou sur mesure') }}</option>
+                <option>{{ __('Groupe ou entreprise') }}</option>
+                <option>{{ __('Partenariat') }}</option>
+                <option>{{ __('Autre question') }}</option>
+              </select>
             </div>
-            <div class="field" id="fMsg"><label for="cMsg">Message</label><textarea id="cMsg" data-contact-message placeholder="Dates envisagées, nombre de voyageurs, demandes particulières…"></textarea><small class="err">Votre message doit contenir au moins 10 caractères.</small></div>
-            <button class="btn btn-p w-full" type="submit" id="cSubmit"><svg class="ic"><use href="{{ $whatsapp ? '#i-wa' : '#i-send' }}"/></svg>{{ $whatsapp ? 'Écrire à Idy sur WhatsApp' : 'Envoyer le message' }}</button>
-            <p class="formnote"><svg class="ic"><use href="#i-shield"/></svg>Réponse sous 24 h ouvrées. Vos données ne sont pas transmises à des tiers.</p>
+            <div class="field" id="fMsg"><label for="cMsg">{{ __('Message') }}</label><textarea id="cMsg" data-contact-message placeholder="{{ __('Dates envisagées, nombre de voyageurs, demandes particulières…') }}"></textarea><small class="err">{{ __('Votre message doit contenir au moins 10 caractères.') }}</small></div>
+            <button class="btn btn-p w-full" type="submit" id="cSubmit"><svg class="ic"><use href="{{ $whatsapp ? '#i-wa' : '#i-send' }}"/></svg>{{ $whatsapp ? __('Écrire à Idrisse sur WhatsApp') : __('Envoyer le message') }}</button>
+            <p class="formnote"><svg class="ic"><use href="#i-shield"/></svg>{{ __('Réponse sous 24 h ouvrées. Vos données ne sont pas transmises à des tiers.') }}</p>
           </form>
         @else
           <div class="formcard reveal" style="--d:80ms">
             <div class="empty !border-0 !p-4">
               <svg class="ic"><use href="#i-send"/></svg>
-              <h3>Préparer une demande de sortie</h3>
-              <p>Indiquez la sortie qui vous intéresse, vos dates et le nombre de voyageurs. Idy vous recontacte sous 24 h ouvrées.</p>
-              <a class="btn btn-clay" href="{{ route('reservations.create') }}"><svg class="ic"><use href="#i-send"/></svg>Faire une demande</a>
+              <h3>{{ __('Préparer une demande de sortie') }}</h3>
+              <p>{{ __('Indiquez la sortie qui vous intéresse, vos dates et le nombre de voyageurs. Idrisse vous recontacte sous 24 h ouvrées.') }}</p>
+              <a class="btn btn-clay" href="{{ route('reservations.create') }}"><svg class="ic"><use href="#i-send"/></svg>{{ __('Faire une demande') }}</a>
             </div>
           </div>
         @endif

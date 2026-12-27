@@ -5,7 +5,7 @@
 @endphp
 
 @section('admin_nav', 'destinations')
-@section('title', ($edition ? 'Modifier '.$destination->nom : 'Nouvelle destination').' — Espace Idy')
+@section('title', ($edition ? 'Modifier '.$destination->nom : 'Nouvelle destination').' — Baobab Free Life Travel')
 
 @section('content')
 <div class="mb-5">

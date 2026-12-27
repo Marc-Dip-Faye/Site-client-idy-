@@ -35,7 +35,7 @@ class GalerieAdminController extends Controller
     {
         $validated = $request->validated();
         $ordreBase = isset($validated['ordre']) ? (int) $validated['ordre'] : ((int) GaleriePhoto::max('ordre') + 1);
-        $titreBase = filled($validated['titre'] ?? null) ? (string) $validated['titre'] : (($validated['lieu'] ?? null) ?: 'Activité avec Idy');
+        $titreBase = filled($validated['titre'] ?? null) ? (string) $validated['titre'] : (($validated['lieu'] ?? null) ?: 'Activité Baobab Free Life Travel');
 
         $fichiers = [];
         if ($request->hasFile('photo_files')) {

@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AvisSeeder::class);
 
         $defaults = [
-            'agence_nom' => (string) config('teranga.agence.nom', 'Idy — Guide au Sénégal'),
+            'agence_nom' => (string) config('teranga.agence.nom', 'Baobab Free Life Travel'),
             'agence_email' => (string) config('teranga.agence.email', 'iddrissaguide@gmail.com'),
             'agence_whatsapp' => (string) config('teranga.agence.whatsapp', '+221 77 934 10 41'),
             'guide_photo' => '/photo/guide-idrissa.jpg',

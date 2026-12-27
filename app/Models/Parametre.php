@@ -93,12 +93,12 @@ class Parametre extends Model
         $telephone = self::valeur('agence_telephone', $whatsapp);
 
         return [
-            'nom' => self::valeur('agence_nom', (string) config('teranga.agence.nom', 'Idy — Guide au Sénégal')) ?? 'Idy — Guide au Sénégal',
+            'nom' => self::valeur('agence_nom', (string) config('teranga.agence.nom', 'Baobab Free Life Travel')) ?? 'Baobab Free Life Travel',
             'email' => self::valeur('agence_email', config('teranga.agence.email')),
             'whatsapp' => $whatsapp,
             'telephone' => $telephone,
-            'horaires' => self::valeur('horaires', 'Lundi – samedi, 8h30 à 19h00 (GMT)') ?? 'Lundi – samedi, 8h30 à 19h00 (GMT)',
-            'guide_bio' => self::valeur('guide_bio', 'Je m’appelle Idy. Je vous accompagne pour découvrir le Sénégal loin des visites pressées, avec ses histoires, ses paysages et ses rencontres.') ?? '',
+            'horaires' => __(self::valeur('horaires', 'Lundi – samedi, 8h30 à 19h00 (GMT)') ?? 'Lundi – samedi, 8h30 à 19h00 (GMT)'),
+            'guide_bio' => __(self::valeur('guide_bio', 'Je m’appelle Idrisse, guide officiel de Baobab Free Life Travel. Je vous accueille et vous accompagne pour découvrir le Sénégal loin des visites pressées, avec ses histoires, ses paysages et ses rencontres.') ?? ''),
             'guide_photo' => $guidePhoto,
             'paiements' => $paiements !== [] ? $paiements : ['Wave', 'Orange Money', 'Free Money', 'Visa', 'Mastercard'],
         ];

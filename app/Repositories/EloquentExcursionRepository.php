@@ -38,7 +38,7 @@ final class EloquentExcursionRepository implements ExcursionRepositoryInterface
 
     public function optionsFiltres(): array
     {
-        return Cache::remember(CatalogueCache::OPTIONS_FILTRES, 600, function (): array {
+        return Cache::remember(CatalogueCache::optionsFiltresKey(), 600, function (): array {
             $categories = Excursion::actif()->toBase()
                 ->selectRaw('categorie, count(*) as total')
                 ->groupBy('categorie')
@@ -81,7 +81,7 @@ final class EloquentExcursionRepository implements ExcursionRepositoryInterface
 
     public function statistiques(): array
     {
-        return Cache::remember(CatalogueCache::STATISTIQUES, 600, function (): array {
+        return Cache::remember(CatalogueCache::statistiquesKey(), 600, function (): array {
             $agregat = Excursion::actif()->toBase()
                 ->selectRaw('count(*) as total, coalesce(sum(avis_count), 0) as avis, coalesce(sum(note * avis_count), 0) as note_ponderee')
                 ->first();

@@ -5,7 +5,7 @@
 @endphp
 
 @section('admin_nav', 'excursions')
-@section('title', ($edition ? 'Modifier '.$excursion->nom : 'Nouvelle excursion').' — Espace Idy')
+@section('title', ($edition ? 'Modifier '.$excursion->nom : 'Nouvelle excursion').' — Baobab Free Life Travel')
 
 @section('content')
 <div class="flex items-center justify-between gap-3 mb-5">
