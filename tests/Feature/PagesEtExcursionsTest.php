@@ -7,6 +7,7 @@ use App\Enums\DureeExcursion;
 use App\Models\Excursion;
 use App\Models\GaleriePhoto;
 use Database\Seeders\ExcursionSeeder;
+use Database\Seeders\GaleriePhotoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -149,5 +150,32 @@ class PagesEtExcursionsTest extends TestCase
             ->assertSee('Issiaga0')
             ->assertSee('CC BY-SA 4.0')
             ->assertSee('https://commons.wikimedia.org/wiki/File:', false);
+    }
+
+    public function test_la_galerie_reelle_respecte_les_dimensions_des_photos_locales(): void
+    {
+        $this->seed(GaleriePhotoSeeder::class);
+
+        $photos = GaleriePhoto::actif()->ordonnees()->get();
+        $this->assertCount(10, $photos);
+
+        foreach ($photos as $photo) {
+            $dim = $photo->dimensions();
+            $this->assertNotNull($dim);
+            $this->assertGreaterThan(0, $dim['width']);
+            $this->assertGreaterThan(0, $dim['height']);
+        }
+
+        $pano = $photos->firstWhere('photo_url', '/photo/galerie/idy-dejeuner-parasols-plage.jpg');
+        $this->assertSame('panoramique', $pano?->orientation());
+
+        $portrait = $photos->firstWhere('photo_url', '/photo/galerie/idy-guide-marche-sourire.jpg');
+        $this->assertSame('portrait-haut', $portrait?->orientation());
+
+        $this->get('/galerie')
+            ->assertOk()
+            ->assertSee('galerie-masonry', false)
+            ->assertSee('galerie-card-pano', false)
+            ->assertSee('/photo/galerie/idy-groupe-plage-pirogues.jpg', false);
     }
 }

@@ -347,7 +347,11 @@ class Excursion extends Model
             return null;
         }
 
-        if (str_starts_with($url, '/storage/') && ! str_contains($url, '..') && preg_match('#^/storage/[a-zA-Z0-9/_\.\-]+$#', $url) === 1) {
+        if (
+            (str_starts_with($url, '/storage/') || str_starts_with($url, '/photo/'))
+            && ! str_contains($url, '..')
+            && preg_match('#^/(?:storage|photo)/[a-zA-Z0-9/_\.\-]+$#', $url) === 1
+        ) {
             return $url;
         }
 

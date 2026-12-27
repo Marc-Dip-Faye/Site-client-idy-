@@ -1,4 +1,4 @@
-const VERSION = 'idy-pwa-v2';
+const VERSION = 'idy-pwa-v3';
 const STATIC_CACHE = `${VERSION}-static`;
 const IMAGE_CACHE = `${VERSION}-images`;
 const PAGE_CACHE = `${VERSION}-pages`;
@@ -97,6 +97,7 @@ self.addEventListener('fetch', (event) => {
     // 2. Images (Unsplash, Pexels, uploads locaux /storage) -> Stale-While-Revalidate
     const isImage = request.destination === 'image'
         || url.pathname.startsWith('/storage/')
+        || url.pathname.startsWith('/photo/')
         || url.hostname === 'commons.wikimedia.org'
         || url.hostname === 'upload.wikimedia.org'
         || url.hostname === 'thumb.wikimedia.org'

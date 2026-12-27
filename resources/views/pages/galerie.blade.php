@@ -15,17 +15,17 @@
 @section('content')
 <main id="main" class="pt-[74px] md:pt-[108px] pb-16 md:pb-24">
   <div class="max-w-site mx-auto px-4 md:px-10 lg:px-12">
-    <header class="mb-5 md:mb-9 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <header class="mb-6 md:mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
       <div class="max-w-2xl">
         <p class="eyebrow">Galerie · {{ $totalPhotos }} photo{{ $totalPhotos > 1 ? 's' : '' }}</p>
         <h1 class="display text-[clamp(30px,5.5vw,56px)]">Les sorties en images.</h1>
-        <p class="sec-sub">Moments sur place, paysages et rencontres vécues lors des excursions avec Idy. Touchez une photo pour l’ouvrir en plein écran.</p>
+        <p class="sec-sub">Moments réels, paysages et rencontres vécues sur le terrain avec Idy. Touchez une photo pour l’ouvrir en plein écran.</p>
       </div>
       <a href="{{ route('reservations.create') }}" class="btn btn-clay btn-s self-start md:self-auto"><svg class="ic"><use href="#i-send"/></svg>Préparer ma sortie</a>
     </header>
 
     @if ($categoriesComptees->isNotEmpty())
-      <div class="chiprow flex flex-nowrap overflow-x-auto items-center gap-2 -mx-4 px-4 pb-2 mb-5 md:flex-wrap md:overflow-visible md:mx-0 md:px-0" aria-label="Filtrer la galerie par thème">
+      <div class="chiprow flex flex-nowrap overflow-x-auto items-center gap-2 -mx-4 px-4 pb-2 mb-6 md:flex-wrap md:overflow-visible md:mx-0 md:px-0" aria-label="Filtrer la galerie par thème">
         <a href="{{ route('galerie') }}" class="chip {{ $categorieActive === '' ? 'active' : '' }}">Toutes <span class="text-[11px] opacity-65 num">{{ $totalPhotos }}</span></a>
         @foreach ($categoriesComptees as $cat => $nb)
           <a href="{{ route('galerie', ['categorie' => $cat]) }}" class="chip {{ $categorieActive === $cat ? 'active' : '' }}">{{ $categoriesLabels[$cat] ?? $cat }} <span class="text-[11px] opacity-65 num">{{ $nb }}</span></a>
@@ -34,26 +34,34 @@
     @endif
 
     @if ($photos->isNotEmpty())
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="galerie-masonry">
         @foreach ($photos as $index => $photo)
-          <figure class="galerie-card img-frame {{ $index === 0 ? 'col-span-2 md:col-span-2 aspect-[16/10]' : 'aspect-[4/3]' }}" data-lightbox-open="{{ $index }}">
+          @php
+            $dim = $photo->dimensions();
+            $estPano = $photo->orientation() === 'panoramique' && $photos->count() > 2;
+            $w = $dim['width'] ?? 800;
+            $h = $dim['height'] ?? 600;
+          @endphp
+          <figure
+            class="galerie-card img-frame {{ $estPano ? 'galerie-card-pano' : '' }}"
+            style="aspect-ratio: {{ $photo->ratioCss() }}"
+            data-lightbox-open="{{ $index }}">
             <img
               data-img
-              src="{{ $photo->photoPourLargeur($index === 0 ? 960 : 640) }}"
-              srcset="{{ $photo->photoPourLargeur(480) }} 480w, {{ $photo->photoPourLargeur(960) }} 960w"
-              sizes="{{ $index === 0 ? '(max-width: 767px) 94vw, 64vw' : '(max-width: 767px) 46vw, 31vw' }}"
+              src="{{ $photo->photoPourLargeur($estPano ? 1400 : 960) }}"
               alt="{{ $photo->texteAlternatif() }}"
-              width="800"
-              height="600"
+              width="{{ $w }}"
+              height="{{ $h }}"
               @if ($index < 3) fetchpriority="high" @else loading="lazy" @endif
               decoding="async">
+            <span class="galerie-zoom" aria-hidden="true"><svg class="ic !w-3.5 !h-3.5"><use href="#i-search"/></svg></span>
             <figcaption class="galerie-caption">
               @if ($photo->lieu)
                 <span class="galerie-lieu"><svg class="ic !w-3 !h-3"><use href="#i-pin"/></svg>{{ $photo->lieu }}</span>
               @endif
               <b>{{ $photo->titre }}</b>
               @if ($photo->legende)
-                <small class="hidden sm:block">{{ $photo->legende }}</small>
+                <small class="hidden sm:block line-clamp-2">{{ $photo->legende }}</small>
               @endif
             </figcaption>
           </figure>

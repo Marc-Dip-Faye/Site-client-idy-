@@ -277,19 +277,26 @@
           <a class="linkmore" href="{{ route('galerie') }}">Voir toute la galerie <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 reveal">
+        <div class="galerie-masonry-home reveal">
           @foreach ($galerie as $index => $photo)
-            <figure class="galerie-card img-frame {{ $index === 0 ? 'col-span-2 md:col-span-2 aspect-[16/10]' : 'aspect-[4/3]' }}" data-lightbox-open="{{ $index }}">
+            @php
+              $dim = $photo->dimensions();
+              $w = $dim['width'] ?? 800;
+              $h = $dim['height'] ?? 600;
+            @endphp
+            <figure
+              class="galerie-card img-frame"
+              style="aspect-ratio: {{ $photo->ratioCss() }}"
+              data-lightbox-open="{{ $index }}">
               <img
                 data-img
-                src="{{ $photo->photoPourLargeur($index === 0 ? 960 : 640) }}"
-                srcset="{{ $photo->photoPourLargeur(480) }} 480w, {{ $photo->photoPourLargeur(960) }} 960w"
-                sizes="{{ $index === 0 ? '(max-width: 767px) 94vw, 64vw' : '(max-width: 767px) 46vw, 31vw' }}"
+                src="{{ $photo->photoPourLargeur(960) }}"
                 alt="{{ $photo->texteAlternatif() }}"
-                width="800"
-                height="600"
+                width="{{ $w }}"
+                height="{{ $h }}"
                 loading="lazy"
                 decoding="async">
+              <span class="galerie-zoom" aria-hidden="true"><svg class="ic !w-3.5 !h-3.5"><use href="#i-search"/></svg></span>
               <figcaption class="galerie-caption">
                 @if ($photo->lieu)
                   <span class="galerie-lieu"><svg class="ic !w-3 !h-3"><use href="#i-pin"/></svg>{{ $photo->lieu }}</span>

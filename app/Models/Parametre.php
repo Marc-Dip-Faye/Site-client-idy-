@@ -87,7 +87,7 @@ class Parametre extends Model
         $paiements = array_values(array_filter(array_map('trim', explode(',', (string) $paiementsTexte))));
 
         $guidePhoto = Excursion::urlPhoto(self::valeur('guide_photo'))
-            ?? Excursion::urlPhoto(config('teranga.regions.Dakar.photo'));
+            ?? Excursion::urlPhoto('/photo/guide-idrissa.jpg');
 
         $whatsapp = self::valeur('agence_whatsapp', config('teranga.agence.whatsapp'));
         $telephone = self::valeur('agence_telephone', $whatsapp);

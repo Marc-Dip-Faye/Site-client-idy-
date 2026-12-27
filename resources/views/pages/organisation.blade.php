@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $guidePhotoSource = $agence['guide_photo'] ?? config('teranga.regions.Dakar.photo');
+    $guidePhotoSource = $agence['guide_photo'] ?? '/photo/guide-idrissa.jpg';
     $guidePhoto = \App\Models\Excursion::optimiserUrlPhoto($guidePhotoSource, 960);
     $guidePhotoSm = \App\Models\Excursion::optimiserUrlPhoto($guidePhotoSource, 640);
 @endphp
@@ -20,21 +20,22 @@
     </header>
 
     <div class="grid gap-8 lg:grid-cols-[.88fr_1.12fr] lg:gap-14 items-start">
-      <figure class="hero-figure img-frame !aspect-[4/4] md:!aspect-[4/5]">
+      <figure class="hero-figure img-frame !aspect-[4/5]">
         <img
           data-img
           src="{{ $guidePhoto }}"
           srcset="{{ $guidePhotoSm }} 640w, {{ $guidePhoto }} 960w"
           sizes="(max-width: 1023px) 94vw, 460px"
-          alt="{{ config('teranga.regions.Dakar.photo_alt') }}"
-          width="960"
-          height="1200"
+          alt="Idrissa (Idy), votre guide local au Sénégal"
+          width="729"
+          height="1296"
+          class="!object-[center_68%]"
           fetchpriority="high"
           decoding="async">
         <svg class="scene img-fallback" aria-hidden="true"><use href="#scene-goree"/></svg>
         <figcaption class="hero-caption">
           <div>
-            <h2>Idy · Dakar & Sénégal</h2>
+            <h2>Idrissa (Idy) · Guide au Sénégal</h2>
             <p>Des sorties en petit groupe ou privées, toute l’année.</p>
           </div>
         </figcaption>
