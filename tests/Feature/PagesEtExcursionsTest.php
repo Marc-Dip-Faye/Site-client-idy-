@@ -9,6 +9,7 @@ use App\Models\GaleriePhoto;
 use Database\Seeders\ExcursionSeeder;
 use Database\Seeders\GaleriePhotoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class PagesEtExcursionsTest extends TestCase
@@ -69,7 +70,12 @@ class PagesEtExcursionsTest extends TestCase
         $this->get('/galerie')->assertOk()->assertSee('Les sorties en images');
         $this->get('/avis')->assertOk()->assertSee('Avis voyageurs');
         $this->get('/contact')->assertOk()->assertSee('Parlons de votre prochaine sortie');
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
         $this->get('/up')->assertOk();
+        $this->assertCount(0, DB::getQueryLog(), '/up ne doit faire aucune requête DB (préserve le quota Neon).');
+        DB::disableQueryLog();
     }
 
     public function test_la_page_galerie_et_l_accueil_affichent_les_photos_actives_et_filtrent_par_categorie(): void
